@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סוד השימור האקטיבי | צהר הלב - מרחב דרום</title>
+<style>
+@font-face{font-family:"Heebo";src:url("assets/fonts/heebo-hebrew.woff2") format("woff2");font-weight:100 900;font-display:block;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:"Heebo";src:url("assets/fonts/heebo-latin.woff2") format("woff2");font-weight:100 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Frank";src:url("assets/fonts/frank-hebrew.woff2") format("woff2");font-weight:300 900;font-display:block;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}
+@font-face{font-family:"Frank";src:url("assets/fonts/frank-latin.woff2") format("woff2");font-weight:300 900;font-display:block;unicode-range:U+0000-00FF,U+2000-206F;}
+
+:root{
+  --ink:#040C1C; --night:#071833; --navy:#0B2545; --blue:#1E5A96; --sky:#5E9FDB;
+  --gold:#E3A93C; --amber:#C9802F; --gold-l:#F7D58E; --teal:#7AB0A8; --teal-l:#A9D3CC;
+  --cream:#FBF6EC; --rose:#E28A73;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);overflow:hidden;font-family:"Heebo",Arial,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;background:#02060F}
+#stage{position:absolute;left:50%;top:50%;margin:-540px 0 0 -960px;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;
+  background:radial-gradient(1200px 800px at 85% 10%,rgba(30,90,150,.35),transparent 60%),
+             radial-gradient(1000px 700px at 10% 95%,rgba(201,128,47,.20),transparent 60%),
+             linear-gradient(160deg,#081C3A 0%,#050F22 55%,#030A18 100%);}
+/* aurora */
+.aurora{position:absolute;inset:-20%;pointer-events:none;filter:blur(90px);opacity:.55;z-index:0}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 26s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:900px;height:900px;background:#1E5A96;left:55%;top:5%}
+.aurora i:nth-child(2){width:700px;height:700px;background:#C9802F;left:5%;top:55%;animation-duration:31s;opacity:.7}
+.aurora i:nth-child(3){width:600px;height:600px;background:#3F8C84;left:30%;top:30%;animation-duration:37s;opacity:.45}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-120px,80px) scale(1.15)}100%{transform:translate(90px,-60px) scale(.92)}}
+#dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+
+/* slides */
+.slide{position:absolute;inset:0;z-index:5;padding:120px 150px 150px;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;visibility:hidden;transform:scale(1.04);filter:blur(14px);
+  transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s var(--ease),visibility 0s 1s}
+.slide.active{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .9s var(--ease) .15s,transform 1.2s var(--ease) .1s,filter .9s var(--ease) .15s,visibility 0s}
+.slide.leaving{transform:scale(.96)}
+.slide .notes{display:none}
+.bg-photo{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-1;opacity:.0;transform:scale(1.12);transition:opacity 2s ease,transform 12s linear}
+.slide.active .bg-photo{opacity:.38;transform:scale(1)}
+.bg-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,28,.55),rgba(4,12,28,.85) 70%,#040C1C)}
+
+/* animation primitives */
+.a{opacity:0}
+.slide.active .a{animation:var(--an,rise) 1.1s var(--ease) both;animation-delay:var(--d,0s)}
+.rise{--an:rise}.blur{--an:blurIn}.pop{--an:pop}.fade{--an:fade}.mask{--an:mask}.left{--an:fromLeft}.right{--an:fromRight}.drop{--an:drop}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes blurIn{from{opacity:0;filter:blur(24px);transform:scale(1.15)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes mask{from{opacity:1;clip-path:inset(0 0 0 100%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-120px)}to{opacity:1;transform:none}}
+@keyframes fromRight{from{opacity:0;transform:translateX(120px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-80px) rotate(-4deg)}to{opacity:1;transform:none}}
+.w{display:inline-block;opacity:0;white-space:pre}
+.slide.active .w{animation:wordIn .9s var(--ease) both;animation-delay:var(--wd)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.6em) rotateX(60deg);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.step{opacity:0;transform:translateY(40px) scale(.97);filter:blur(8px);transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease)}
+.step.shown{opacity:1;transform:none;filter:none}
+.step.dim{opacity:.28;filter:grayscale(.6)}
+
+/* type */
+.kicker{font-size:30px;font-weight:700;letter-spacing:.18em;color:var(--gold);display:flex;align-items:center;gap:22px;margin-bottom:34px}
+.kicker::before{content:"";width:70px;height:3px;background:linear-gradient(90deg,transparent,var(--gold));border-radius:2px}
+h1,h2,h3{font-weight:900;line-height:1.02;letter-spacing:-.01em}
+.mega{font-size:190px;line-height:.98}
+.huge{font-size:150px}
+.big{font-size:112px}
+.title{font-size:92px}
+.sub{font-size:44px;font-weight:300;color:rgba(251,246,236,.8);line-height:1.35}
+.serif{font-family:"Frank",serif;font-weight:500}
+.gold{color:var(--gold)}
+.shine{background:linear-gradient(100deg,#B97424 0%,#F7D58E 22%,#E3A93C 40%,#FFF1CF 50%,#E3A93C 60%,#B97424 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+.outline{color:transparent;-webkit-text-stroke:2px rgba(247,213,142,.75)}
+.muted{color:rgba(251,246,236,.6)}
+.center{text-align:center;align-items:center}
+
+/* chrome */
+#bar{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 70px;pointer-events:none;transition:opacity .6s}
+#bar .brand{display:flex;align-items:center;gap:18px;font-size:24px;font-weight:600;color:rgba(251,246,236,.75)}
+#bar .brand img{height:58px;filter:drop-shadow(0 0 12px rgba(227,169,60,.25))}
+#bar .num{font-size:24px;font-weight:600;color:rgba(251,246,236,.5);font-variant-numeric:tabular-nums;direction:ltr}
+#progress{position:absolute;bottom:0;right:0;height:5px;z-index:21;background:linear-gradient(270deg,var(--gold),var(--teal),var(--sky));box-shadow:0 0 18px rgba(227,169,60,.7);transition:width .9s var(--ease)}
+body.cover #bar{opacity:0}
+#nav{position:fixed;left:18px;bottom:16px;z-index:50;display:flex;gap:8px;opacity:.0;transition:opacity .4s}
+#nav:hover,body.mouse #nav{opacity:.85}
+#nav button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(247,213,142,.4);background:rgba(4,12,28,.7);color:var(--gold-l);font-size:22px;cursor:pointer}
+#help{position:fixed;right:18px;bottom:16px;z-index:50;font:14px/1.5 Heebo,Arial;color:rgba(251,246,236,.55);background:rgba(4,12,28,.75);padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .4s;pointer-events:none}
+body.mouse #help{opacity:1}
+@media (hover:none),(pointer:coarse){#nav{opacity:.9}#nav button{width:58px;height:58px;font-size:28px}}
+#rot{display:none;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;font:600 15px/1.4 Heebo,Arial;color:#F7D58E;background:rgba(4,12,28,.85);border:1px solid rgba(247,213,142,.4);padding:8px 16px;border-radius:12px;white-space:nowrap}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:block}}
+
+
+/* notes overlay */
+#notesbox{position:absolute;right:60px;left:60px;bottom:110px;z-index:30;background:rgba(3,10,24,.94);border:1px solid rgba(227,169,60,.45);border-radius:26px;padding:34px 44px;font-size:30px;line-height:1.55;color:#F3EBDB;display:none;max-height:520px;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#notesbox.on{display:block}
+#notesbox b{color:var(--gold)}
+
+/* components */
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(247,213,142,.22);border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:99px;border:1px solid rgba(247,213,142,.35);background:rgba(227,169,60,.08);font-size:28px;font-weight:600;color:var(--gold-l)}
+.icon{width:86px;height:86px;border-radius:26px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(247,213,142,.35),rgba(227,169,60,.08));border:1px solid rgba(247,213,142,.4);box-shadow:0 0 40px rgba(227,169,60,.18)}
+.icon svg{width:48px;height:48px;stroke:var(--gold-l);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;gap:44px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.card{padding:54px 50px;position:relative;overflow:hidden}
+.card h3{font-size:50px;margin:30px 0 16px}
+.card p{font-size:31px;line-height:1.45;color:rgba(251,246,236,.78)}
+.card .q{margin-top:26px;font-family:"Frank",serif;font-size:34px;color:var(--gold-l)}
+.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.10) 50%,transparent 70%);background-size:250% 100%;animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%,60%{background-position:150% 0}100%{background-position:-60% 0}}
+.tilt{transition:transform .5s var(--ease)}
+
+/* cover / skylight */
+.sky-wrap{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.beam{position:absolute;left:50%;top:0;width:1500px;height:1080px;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(247,213,142,.20) 172deg,rgba(255,241,207,.42) 180deg,rgba(247,213,142,.20) 188deg,transparent 200deg);filter:blur(18px);opacity:0;transform-origin:50% 0}
+.slide.active .beam{animation:beam 3.2s var(--ease) .9s both, breathe 7s ease-in-out 4s infinite}
+@keyframes beam{from{opacity:0;transform:translateX(-50%) scaleY(.1)}to{opacity:1;transform:translateX(-50%) scaleY(1)}}
+@keyframes breathe{50%{opacity:.7}}
+.house{position:absolute;left:50%;top:46px;width:340px;transform:translateX(-50%);overflow:visible}
+.house path{fill:none;stroke:url(#gg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;filter:drop-shadow(0 0 14px rgba(227,169,60,.6))}
+.slide.active .house path{animation:draw 2.6s var(--ease) .2s forwards}
+.slide.active .house path.heart{animation:draw 2.4s var(--ease) 1.2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.window-glow{position:absolute;left:50%;top:150px;width:110px;height:110px;transform:translateX(-50%);border-radius:30px;background:radial-gradient(circle,#FFF1CF 0%,rgba(247,213,142,.5) 40%,transparent 70%);filter:blur(6px);opacity:0}
+.slide.active .window-glow{animation:fade 2s ease 1.6s both, pulse 4s ease-in-out 3.6s infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.25);opacity:.8}}
+
+/* video */
+.vid{display:grid;grid-template-columns:1fr 1.6fr;gap:70px;align-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:34px;overflow:hidden;cursor:pointer;background:#0B1C36 center/cover no-repeat;box-shadow:0 0 0 1px rgba(247,213,142,.35),0 40px 120px rgba(0,0,0,.6),0 0 120px rgba(30,90,150,.35)}
+.player::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,28,.05),rgba(4,12,28,.55))}
+.player .play{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(247,213,142,.95),rgba(227,169,60,.85));box-shadow:0 0 0 0 rgba(247,213,142,.6);animation:ring 2.2s ease-out infinite}
+.player .play::after{content:"";border-style:solid;border-width:32px 0 32px 52px;border-color:transparent transparent transparent #0B2545;margin-left:12px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(247,213,142,.6)}100%{box-shadow:0 0 0 60px rgba(247,213,142,0)}}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.player .tag{position:absolute;bottom:26px;right:30px;font-size:24px;font-weight:600;background:rgba(4,12,28,.75);padding:8px 18px;border-radius:12px;direction:ltr}
+.vid h2{font-size:70px;margin:10px 0 14px;direction:ltr;text-align:right}
+.vid .by{font-size:34px;color:rgba(251,246,236,.65);margin-bottom:46px;direction:ltr;text-align:right}
+.ask{padding:34px 40px;border-right:6px solid var(--gold);background:linear-gradient(270deg,rgba(227,169,60,.14),transparent);border-radius:8px 0 0 8px}
+.ask small{display:block;font-size:24px;font-weight:700;letter-spacing:.15em;color:var(--gold);margin-bottom:10px}
+.ask p{font-family:"Frank",serif;font-size:46px;line-height:1.3}
+.src{margin-top:30px;font-size:24px;color:rgba(251,246,236,.5)}
+.src a{color:var(--teal-l)}
+
+/* numbers */
+.stat{flex:1;padding:50px 40px;text-align:center}
+.stat .n{font-size:170px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;direction:ltr}
+.stat .l{font-size:34px;margin-top:14px;color:rgba(251,246,236,.82);line-height:1.35}
+
+/* chapter divider */
+.chapter .num{position:absolute;left:110px;top:50%;transform:translateY(-50%);font-size:500px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(247,213,142,.5);direction:ltr}
+.chapter .num span{position:absolute;inset:0;color:transparent;background:linear-gradient(0deg,var(--gold) 0%,var(--gold-l) 100%);-webkit-background-clip:text;background-clip:text;clip-path:inset(100% 0 0 0)}
+.slide.active.chapter .num span{animation:fill 2s var(--ease) .5s forwards}
+@keyframes fill{to{clip-path:inset(0 0 0 0)}}
+
+/* helix */
+#helix{position:absolute;left:0;right:0;top:300px;height:300px;width:1920px}
+
+/* orbit */
+.orbit{position:relative;width:840px;height:840px;flex:none;margin-left:70px}
+.orbit .core{position:absolute;inset:285px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:38px;line-height:1.15;font-weight:900;background:radial-gradient(circle,rgba(227,169,60,.35),rgba(227,169,60,.05) 70%);border:1px solid rgba(247,213,142,.5);box-shadow:0 0 90px rgba(227,169,60,.35)}
+.orbit .ring{position:absolute;inset:80px;border-radius:50%;border:1px dashed rgba(247,213,142,.3);animation:spin 60s linear infinite}
+.orbit .ring2{inset:190px;border-color:rgba(122,176,168,.3);animation-duration:90s;animation-direction:reverse}
+.orbit .sat{position:absolute;left:50%;top:50%;width:0;height:0}
+.orbit .sat b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;padding:12px 22px;border-radius:99px;font-size:25px;font-weight:700;background:rgba(11,37,69,.92);border:1px solid rgba(247,213,142,.5);box-shadow:0 0 30px rgba(30,90,150,.5);animation:counter 60s linear infinite}
+.orbit .spin{position:absolute;inset:0;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes counter{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+
+/* golden circle */
+.gc{position:relative;width:760px;height:760px;flex:none}
+.gc div{position:absolute;border-radius:50%;display:flex;justify-content:center;font-weight:900}
+.gc .c3{inset:0;background:radial-gradient(circle,rgba(30,90,150,.15),rgba(30,90,150,.35));border:2px solid rgba(94,159,219,.6);align-items:flex-start;padding-top:46px;font-size:46px}
+.gc .c2{inset:140px;background:radial-gradient(circle,rgba(122,176,168,.15),rgba(122,176,168,.35));border:2px solid rgba(169,211,204,.7);align-items:flex-start;padding-top:40px;font-size:46px}
+.gc .c1{inset:270px;background:radial-gradient(circle,#F7D58E,#C9802F);color:#0B2545;align-items:center;font-size:58px;box-shadow:0 0 90px rgba(227,169,60,.6)}
+.gc-list{display:flex;flex-direction:column;gap:30px;flex:1}
+.gc-item{padding:34px 40px}
+.gc-item small{font-size:26px;font-weight:800;letter-spacing:.14em}
+.gc-item p{font-size:36px;line-height:1.4;margin-top:8px}
+
+/* table */
+.vt{display:flex;flex-direction:column;gap:22px}
+.vt .r{display:grid;grid-template-columns:110px 1fr 120px 1fr;align-items:center;gap:24px;padding:20px 40px}
+.vt .r .from{font-size:38px;font-weight:700}
+.vt .r .arrow{height:3px;background:linear-gradient(270deg,rgba(247,213,142,.1),var(--gold));position:relative}
+.vt .r .arrow::after{content:"";position:absolute;left:-4px;top:-9px;border-style:solid;border-width:10px 16px 10px 0;border-color:transparent var(--gold) transparent transparent}
+.vt .r .to{font-family:"Frank",serif;font-size:42px;color:var(--gold-l)}
+.vt .r .icon{width:84px;height:84px}
+
+/* bubbles */
+.bubble{position:relative;padding:44px 60px;border-radius:44px;font-size:56px;line-height:1.3}
+.bubble.cand{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.bubble.bad{background:rgba(226,138,115,.10);border:1px solid rgba(226,138,115,.45);color:#F6C8BA}
+.bubble.good{background:linear-gradient(120deg,rgba(227,169,60,.28),rgba(227,169,60,.08));border:1px solid rgba(247,213,142,.7);color:#FFF4DC;box-shadow:0 0 70px rgba(227,169,60,.3)}
+.mark{font-size:30px;font-weight:800;margin-bottom:10px;letter-spacing:.1em}
+
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0;position:relative}
+.flow .node{flex:1;padding:50px 40px;text-align:center}
+.flow .node .icon{margin:0 auto 26px}
+.flow .node h3{font-size:52px}
+.flow .node p{font-family:"Frank",serif;font-size:36px;color:var(--gold-l);margin-top:18px;line-height:1.35}
+.flow .link{width:90px;align-self:center;height:4px;background:rgba(247,213,142,.2);position:relative;overflow:hidden}
+.flow .link::after{content:"";position:absolute;top:0;right:-40%;width:40%;height:100%;background:linear-gradient(270deg,transparent,var(--gold-l),transparent);animation:travel 1.8s ease-in-out infinite}
+@keyframes travel{to{right:110%}}
+
+/* journey */
+.journey{position:relative;display:flex;justify-content:space-between;padding-top:30px}
+.journey::before{content:"";position:absolute;top:96px;right:90px;left:90px;height:4px;background:linear-gradient(270deg,var(--gold),var(--teal),var(--sky));border-radius:4px;transform-origin:right;transform:scaleX(0)}
+.slide.active .journey::before{animation:grow 2.4s var(--ease) .5s forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.stop{width:340px;text-align:center;position:relative}
+.stop .dot{width:132px;height:132px;margin:0 auto 34px;border-radius:50%;display:grid;place-items:center;font-size:54px;font-weight:900;color:#0B2545;background:radial-gradient(circle at 35% 30%,#FFF1CF,#E3A93C);box-shadow:0 0 0 12px rgba(227,169,60,.15),0 0 60px rgba(227,169,60,.5)}
+.stop h3{font-size:46px}
+.stop p{font-family:"Frank",serif;font-size:34px;color:var(--gold-l);margin-top:14px;line-height:1.3}
+
+/* flip cards */
+.flip{perspective:1600px;height:560px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform 1s var(--ease);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:50px 46px;display:flex;flex-direction:column}
+.flip .back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(227,169,60,.32),rgba(201,128,47,.12));border-color:rgba(247,213,142,.7)}
+.flip .role{font-size:44px;font-weight:900;margin:22px 0 18px}
+.flip .quote{font-family:"Frank",serif;font-size:36px;line-height:1.4;color:var(--gold-l)}
+.flip .hint{margin-top:auto;font-size:22px;color:rgba(251,246,236,.5)}
+.flip .secret{font-size:40px;line-height:1.4;font-weight:600}
+.letter{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:900;color:#0B2545;background:var(--gold)}
+
+/* timer */
+.timer{position:relative;width:380px;height:380px;flex:none;cursor:pointer}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:14}
+.timer .bg{stroke:rgba(255,255,255,.08)}
+.timer .fg{stroke:url(#tg);stroke-linecap:round;stroke-dasharray:1100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 12px rgba(227,169,60,.6))}
+.timer .t{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:900;direction:ltr;font-variant-numeric:tabular-nums}
+.timer .h{position:absolute;bottom:92px;left:0;right:0;text-align:center;font-size:22px;color:rgba(251,246,236,.55)}
+
+/* split columns */
+.vs{display:grid;grid-template-columns:1fr 120px 1fr;align-items:stretch}
+.vs .col{padding:56px 54px}
+.vs .col h3{font-size:64px;margin-bottom:34px}
+.vs .col li{list-style:none;font-size:38px;line-height:1.35;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:18px;align-items:center}
+.vs .old{opacity:.85}
+.vs .old li{color:rgba(251,246,236,.55)}
+.vs .old li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid rgba(251,246,236,.4);flex:none}
+.vs .new li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);flex:none}
+.vs .mid{display:grid;place-items:center}
+.vs .mid span{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#0B2545;font-size:50px;font-weight:900;box-shadow:0 0 50px rgba(227,169,60,.6)}
+.strike{position:relative}
+.strike::after{content:"";position:absolute;right:-10px;left:-10px;top:52%;height:5px;background:var(--rose);border-radius:4px;transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease)}
+.strike.shown::after,.slide.active .strike.auto::after{transform:scaleX(1);transition-delay:var(--d,0s)}
+
+/* photo card */
+.photo-card{border-radius:34px;overflow:hidden;box-shadow:0 0 0 1px rgba(247,213,142,.35),0 40px 100px rgba(0,0,0,.55);background:#0B1C36}
+.photo-card img{display:block;width:100%;height:auto}
+
+/* needs */
+.needs{display:flex;gap:40px;justify-content:center;margin-top:30px}
+.needs .bub{width:470px;height:470px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px}
+.needs .bub h3{font-size:54px;margin:22px 0 10px}
+.needs .bub p{font-size:30px;color:rgba(251,246,236,.75);line-height:1.4}
+.floatword{font-family:"Frank",serif;font-size:58px;color:var(--gold-l)}
+
+.dilemma{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px}
+.door{padding:50px;border-radius:34px}
+.door h3{font-size:50px;margin:18px 0}
+.door p{font-size:32px;line-height:1.45;color:rgba(251,246,236,.78)}
+.door .lab{font-size:28px;font-weight:800;color:var(--gold);letter-spacing:.12em}
+
+/* ===== deck 2 ===== */
+.win{position:absolute;left:50%;top:26px;width:290px;transform:translateX(-50%);overflow:visible}
+.win path{fill:none;stroke:url(#gg);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2400;stroke-dashoffset:2400;filter:drop-shadow(0 0 14px rgba(227,169,60,.6))}
+.slide.active .win path{animation:draw 2.6s var(--ease) .2s forwards}
+.win path.lit{stroke:none;fill:url(#wl);opacity:0;filter:blur(2px)}
+.slide.active .win path.lit{animation:fade 2.4s ease 1.2s forwards, breathe 6s ease-in-out 4s infinite}
+.win path.br{stroke:url(#gt);stroke-width:5}
+.slide.active .win path.br{animation:draw 2.6s var(--ease) 2s forwards}
+.leaf{fill:#7AB0A8;opacity:0;transform-box:fill-box;transform-origin:center}
+.slide.active .leaf{animation:leafIn 1s var(--spring) both;animation-delay:var(--d,0s)}
+@keyframes leafIn{from{opacity:0;scale:0}to{opacity:.95;scale:1}}
+
+.journey.jr3{justify-content:space-around}
+.journey.jr3::before{right:300px;left:300px}
+.jr3 .stop{width:440px}
+.dot svg{width:62px;height:62px;stroke:#0B2545;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.constel{position:relative;height:600px;margin-top:30px}
+.constel .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.constel .ln path{fill:none;stroke:rgba(247,213,142,.45);stroke-width:2.5;stroke-dasharray:8 10}
+.constel .me{position:absolute;left:720px;top:210px;width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(227,169,60,.45),rgba(227,169,60,.06) 70%);border:1px solid rgba(247,213,142,.6);box-shadow:0 0 90px rgba(227,169,60,.45)}
+.constel .me svg{width:90px;height:90px;stroke:var(--gold-l);fill:none;stroke-width:1.6;stroke-linecap:round}
+.rc{position:absolute;translate:-50% -50%;padding:20px 44px;border-radius:99px;font-size:46px;font-weight:800;background:rgba(11,37,69,.92);border:1px solid rgba(247,213,142,.6);color:var(--gold-l);box-shadow:0 0 40px rgba(30,90,150,.5);white-space:nowrap}
+
+.maslow{position:relative;height:560px;margin-top:40px}
+.maslow .flat{position:absolute;width:0;height:0}
+.maslow .lv{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border-radius:24px;transition:all 1.2s var(--ease)}
+.maslow .lv h3{font-size:40px;transition:all 1s var(--ease)}
+.maslow .lv .icon,.maslow .lv p{max-height:0;opacity:0;overflow:hidden;transition:all .8s var(--ease);margin:0}
+.maslow .lv p{font-family:"Frank",serif;font-size:32px;line-height:1.35;color:var(--gold-l)}
+.maslow .l1{height:96px;top:464px;width:1100px;left:260px}
+.maslow .l2{height:96px;top:358px;width:900px;left:360px}
+.maslow .l3{height:96px;top:252px;width:700px;left:460px}
+.maslow .l4{height:96px;top:146px;width:500px;left:560px}
+.maslow .l5{height:96px;top:40px;width:300px;left:660px}
+.maslow:has(.flat.shown) .lv{top:20px;height:520px;width:300px;border-radius:34px;justify-content:flex-start;padding-top:56px}
+.maslow:has(.flat.shown) .l1{left:1320px}
+.maslow:has(.flat.shown) .l2{left:990px;transition-delay:.08s}
+.maslow:has(.flat.shown) .l3{left:660px;transition-delay:.16s}
+.maslow:has(.flat.shown) .l4{left:330px;transition-delay:.24s}
+.maslow:has(.flat.shown) .l5{left:0;transition-delay:.32s}
+.maslow:has(.flat.shown) .lv h3{font-size:44px;margin:26px 0 16px}
+.maslow:has(.flat.shown) .lv .icon{max-height:100px;opacity:1;overflow:visible;transition-delay:.7s}
+.maslow:has(.flat.shown) .lv p{max-height:200px;opacity:1;transition-delay:.9s}
+
+.loop{position:relative;width:700px;height:700px;flex:none}
+.loop>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loop .track{fill:none;stroke:rgba(247,213,142,.4);stroke-width:3;stroke-dasharray:10 12;animation:spin 80s linear infinite;transform-origin:350px 350px}
+.loop .runner{fill:#FFF1CF;filter:drop-shadow(0 0 14px #F7D58E) drop-shadow(0 0 30px #E3A93C)}
+.ln1{position:absolute;width:230px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ln1 .icon{width:74px;height:74px}.ln1 .icon svg{width:42px;height:42px}
+.ln1 b{font-size:38px}.ln1 small{font-size:24px;color:rgba(251,246,236,.7)}
+
+.bigq{font-family:"Frank",serif;font-size:130px;font-weight:700;line-height:1.1}
+.fhq{width:440px;padding:34px 40px;text-align:right}
+.fhq small{display:block;font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--teal-l);margin-bottom:10px}
+.fhq p{font-size:34px;line-height:1.35}
+.fhq.gold-b{border-color:rgba(247,213,142,.8);box-shadow:0 0 60px rgba(227,169,60,.3)}
+.fhq.gold-b small{color:var(--gold)}
+
+.moment{position:relative;width:150px;height:150px;margin:0 auto 40px}
+.moment::before{content:"";position:absolute;inset:50px;border-radius:50%;background:radial-gradient(circle,#FFF1CF,#E3A93C);box-shadow:0 0 50px #E3A93C}
+.moment i{position:absolute;inset:50px;border-radius:50%;border:2px solid rgba(247,213,142,.7);animation:ripple 3.6s ease-out infinite}
+.moment i:nth-child(2){animation-delay:1.2s}.moment i:nth-child(3){animation-delay:2.4s}
+@keyframes ripple{from{transform:scale(1);opacity:1}to{transform:scale(3.2);opacity:0}}
+
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.grp{padding:40px 50px;text-align:center}
+.grp h3{font-size:44px}
+.ppl{display:flex;gap:30px;justify-content:center;margin-top:34px}
+.p{position:relative;display:inline-block;width:90px;height:130px;flex:none}
+.p::before{content:"";position:absolute;left:50%;top:0;width:52px;height:52px;margin-left:-26px;border-radius:50%}
+.p::after{content:"";position:absolute;left:5px;right:5px;bottom:0;height:66px;border-radius:45px 45px 12px 12px}
+.p.sp::before,.p.sp::after{background:linear-gradient(var(--gold-l),var(--gold));box-shadow:0 0 24px rgba(227,169,60,.5)}
+.p.ls::before,.p.ls::after{border:3px solid var(--teal-l);background:rgba(122,176,168,.1)}
+.legend{display:flex;gap:70px;justify-content:center;margin-top:44px;font-size:32px;align-items:center}
+.legend span{display:flex;align-items:center;gap:18px}
+.legend .p{width:36px;height:54px}
+.legend .p::before{width:22px;height:22px;margin-left:-11px}
+.legend .p::after{height:27px;left:2px;right:2px;border-radius:18px 18px 6px 6px}
+
+.fq4{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.fq4 div{padding:40px 50px}
+.fq4 b{display:block;font-size:66px;color:var(--gold-l)}
+.fq4 span{font-size:32px;color:rgba(251,246,236,.75)}
+.sched{display:flex;gap:10px;margin-top:56px}
+.sched div{padding:18px 24px;background:rgba(255,255,255,.06);border-top:4px solid var(--gold);border-radius:0 0 14px 14px;font-size:28px}
+.sched b{display:block;direction:ltr;unicode-bidi:isolate;text-align:right;color:var(--gold);font-size:26px}
+
+.chairs{width:520px;overflow:visible}
+.chairs path{fill:none;stroke:url(#gg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900}
+.chairs path.tbl{stroke:#7AB0A8}
+.slide.active .chairs path{animation:draw 2.4s var(--ease) .4s forwards}
+.chairs .cup{fill:#F7D58E;opacity:0}
+.slide.active .chairs .cup{animation:fade 1s ease 2.4s forwards}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.qb{padding:56px 46px;font-family:"Frank",serif;font-size:50px;line-height:1.25;color:var(--gold-l);border-radius:44px 44px 44px 10px}
+
+.vague{font-size:56px;color:rgba(251,246,236,.6);margin-bottom:40px}
+.vague small{display:block;font-size:30px;margin-top:10px}
+.precise{padding:54px 64px;font-family:"Frank",serif;font-size:64px;line-height:1.45}
+.hl{padding:0 6px;border-radius:6px}
+.slide.active .hl.act{animation:hlA 1.2s ease 2.8s both}
+.slide.active .hl.con{animation:hlC 1.2s ease 3.4s both}
+@keyframes hlA{to{box-shadow:inset 0 -.42em rgba(227,169,60,.45);color:#FFF4DC}}
+@keyframes hlC{to{box-shadow:inset 0 -.42em rgba(122,176,168,.5);color:#E4F4F1}}
+.tchip{color:var(--teal-l);border-color:rgba(169,211,204,.6);background:rgba(122,176,168,.12)}
+
+.branch{width:240px;height:700px;flex:none;overflow:visible}
+.branch .stem{fill:none;stroke:url(#gt);stroke-width:9;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000}
+.slide.active .branch .stem{animation:draw 2.4s var(--ease) .3s forwards}
+.branch .bud{fill:#FFF1CF;opacity:0;filter:drop-shadow(0 0 16px #E3A93C)}
+.slide.active .branch .bud{animation:fade 1s ease 2.6s forwards, breathe 3s ease-in-out 3.6s infinite}
+.gt .gh,.gt .gr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.gt .gh{padding:0 40px 10px;font-size:28px;font-weight:800;letter-spacing:.1em;color:var(--gold)}
+.gt .gr{padding:34px 40px;margin-top:18px;font-family:"Frank",serif;font-size:38px;line-height:1.3;color:var(--gold-l)}
+.gt .gr.empty{border-style:dashed;color:rgba(251,246,236,.35);background:transparent}
+
+.teal{color:var(--teal-l)}
+.vs ul.blank li{color:rgba(251,246,236,.32);font-style:italic}
+.vs ul.blank li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px dashed var(--teal-l);flex:none}
+
+.pcard{width:720px;flex:none;rotate:-2deg;background:linear-gradient(170deg,#FFFDF7,#F6EEDB);color:#0B2545;border-radius:30px;padding:50px 56px 60px;box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(247,213,142,.6)}
+.pc-h{display:flex;align-items:center;gap:20px;font-size:40px;font-weight:900;padding-bottom:20px;border-bottom:3px solid #E3A93C}
+.pc-h img{height:76px}
+.pc-f{margin-top:40px}
+.pc-f b{font-size:32px;color:#1E5A96}
+.pc-f i{display:block;height:64px;border-bottom:3px dotted rgba(11,37,69,.35)}
+
+#net{flex:none;width:860px;height:760px}
+</style>
+</head>
+<body class="cover">
+<div id="viewport">
+<div id="stage">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <canvas id="dust" width="1920" height="1080"></canvas>
+  <div class="grain"></div>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F7D58E"/><stop offset=".5" stop-color="#E3A93C"/><stop offset="1" stop-color="#5E9FDB"/></linearGradient>
+      <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#F7D58E"/><stop offset="1" stop-color="#7AB0A8"/></linearGradient>
+      <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13a7 7 0 0 0 14 0M8 11h8"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+      <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+      <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4 3-7 8-7 0 4-3 7-8 7zM12 13c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.6"/><path d="M10 9a2 2 0 0 1 4 0c0 1.2-1 1.6-1.4 2.4"/></symbol>
+      <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M4 12h3M17 12h3M8 7l2 2M16 7l-2 2M8 17l2-2M16 17l-2-2"/><circle cx="12" cy="12" r="2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></symbol>
+      <symbol id="i-clear" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2 2M15 8l2 2"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+      <radialGradient id="wl" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#FFF1CF" stop-opacity=".85"/><stop offset=".45" stop-color="#F7D58E" stop-opacity=".35"/><stop offset="1" stop-color="#E3A93C" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gt" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#7AB0A8"/><stop offset="1" stop-color="#F7D58E"/></linearGradient>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+      <symbol id="i-door" viewBox="0 0 24 24"><path d="M3 21h18M6 21V4h9v17M15 6l4 1.5V21"/><path d="M12 12.5h.01"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    </defs>
+  </svg>
+
+<!-- ============ 1 COVER ============ -->
+<section class="slide center" data-title="שער" data-cover>
+  <div class="sky-wrap">
+    <div class="beam"></div>
+    <svg class="win" viewBox="0 0 400 440">
+      <path class="lit" d="M70 420 V190 A130 130 0 0 1 330 190 V420 Z"/>
+      <path d="M70 420 V190 A130 130 0 0 1 330 190 V420 Z"/>
+      <path d="M200 60 V420 M70 270 H330"/>
+      <path class="br" d="M118 420 C 128 372, 160 352, 168 312 C 176 272, 204 250, 236 214 C 252 196, 262 176, 266 150"/>
+      <ellipse class="leaf" style="--d:3.1s" cx="150" cy="350" rx="20" ry="9" transform="rotate(-30)"/>
+      <ellipse class="leaf" style="--d:3.4s" cx="190" cy="282" rx="20" ry="9" transform="rotate(25)"/>
+      <ellipse class="leaf" style="--d:3.7s" cx="236" cy="236" rx="18" ry="8" transform="rotate(-40)"/>
+      <ellipse class="leaf" style="--d:4s" cx="262" cy="168" rx="16" ry="7" transform="rotate(30)"/>
+    </svg>
+  </div>
+  <div style="margin-top:310px">
+    <div class="kicker a fade" style="--d:1.6s;justify-content:center">יצירת מחויבות, הערכה ורווחה אישית לאורך זמן</div>
+    <h1 class="mega words" style="--d:1.9s;font-size:158px">סוד השימור <span class="shine">האקטיבי</span></h1>
+    <p class="sub a blur" style="--d:3.1s;margin-top:26px;font-size:54px">מבניית אמון ועד צמיחה ארגונית</p>
+    <div class="a rise" style="--d:3.7s;margin-top:56px;display:flex;gap:26px;justify-content:center;align-items:center">
+      <img src="assets/logo.png" alt="צהר הלב - מרחב דרום" style="height:120px;filter:drop-shadow(0 0 20px rgba(227,169,60,.35))">
+      <div style="text-align:right;font-size:34px;line-height:1.35"><b>מרים</b><br><span class="muted">רכזת אשכול · צהר הלב - מרחב דרום</span></div>
+    </div>
+  </div>
+  <aside class="notes"><b>פתיחה (3 דק׳, דקה 0 עד 3).</b> לחכות שהחלון והענף יתמלאו באור, ורק אז לדבר.<br>"תודה שבאתם. היום נעצור סביב האנשים שכבר עובדים איתנו, ונחשוב מה עוזר להם לעבוד היטב ולרצות להמשיך. זה נוגע לשגרת הניהול שלנו, לתנאי העבודה ולמקום שיש ללמידה ולהכרה."<br>"לאורך המפגש נתבונן בצרכים, נתרגל שיחת בירור ונבחר פעולה מעשית. כל אחת ואחד מאיתנו מכירים מסגרת שונה, ולכן נבחן מה מתאים למציאות ולמשאבים של כל מסגרת."</aside>
+</section>
+
+<!-- ============ 2 HOOK ============ -->
+<section class="slide center" data-title="שאלת פתיחה">
+  <div class="bg-photo" style="background-image:url(assets/hall2_blur.jpg)"></div>
+  <div class="kicker a fade" style="justify-content:center">רגע לפני שמתחילים</div>
+  <h2 class="title words" style="--d:.3s;font-weight:300">תחשבו על מקום עבודה</h2>
+  <h2 class="title words" style="--d:1.1s;font-weight:300">שבו <b class="gold" style="font-weight:900">רציתם להישאר.</b></h2>
+  <div class="step" style="margin-top:80px"><h2 class="huge shine">מה היה שם?</h2></div>
+  <aside class="notes"><b>שאלה לקהל.</b> "אני מזמינה אתכם להתחיל בזיכרון שלכם: חשבו על מקום עבודה שבו רציתם להישאר. מה היה שם שעשה עבורכם את ההבדל? אפשר לשתף פרט אחד, בלי שמות." ללחוץ ל"מה היה שם?" ולאסוף שתי תשובות.<br>אם עולים מנהל קשוב, שכר או צוות: "אלה כיוונים שנוכל לברר עם העובדים עצמם. לכל אדם יכול להיות משקל אחר לכל אחד מהם."<br>מעבר: "נתחיל מעובדת דמיונית שנכנסת לתפקיד חדש, ונעבור איתה את החודש הראשון."</aside>
+</section>
+
+<!-- ============ 3 FIRST 30 DAYS ============ -->
+<section class="slide" data-title="שלושים הימים הראשונים">
+  <div class="kicker a fade">מקרה ללמידה</div>
+  <h2 class="title a rise" style="--d:.15s;margin-bottom:24px">שלושים הימים <span class="gold">הראשונים</span></h2>
+  <p class="sub a blur" style="--d:.45s;margin-bottom:70px">מה עובדת חדשה צריכה להבין כדי להתחיל היטב?</p>
+  <div class="journey jr3">
+    <div class="stop a rise" style="--d:.8s"><div class="dot"><svg><use href="#i-sun"/></svg></div><h3>היום הראשון</h3><p>"למי אני פונה?"</p></div>
+    <div class="stop a rise" style="--d:1.2s"><div class="dot"><svg><use href="#i-compass"/></svg></div><h3>השבוע הראשון</h3><p>"מה נדרש ממני קודם?"</p></div>
+    <div class="stop a rise" style="--d:1.6s"><div class="dot"><svg><use href="#i-check"/></svg></div><h3>החודש הראשון</h3><p>"האם אני בכיוון?"</p></div>
+  </div>
+  <aside class="notes"><b>המקרה (4 דק׳, דקה 3 עד 7).</b> "דמיינו עובדת חדשה בתפקיד מקצועי. ביום הראשון היא פוגשת צוות נעים ומתרשמת מהשליחות. אחרי כמה ימים עולות שאלות: למי פונים בשאלה מקצועית? מה נדרש ממנה קודם? ומתי אפשר לברר אם היא בכיוון?"<br>"היא יכולה להרגיש רצון גדול להשתלב ועדיין להיות זקוקה למידע בסיסי. מה יעזור לה בכל אחת משלוש התחנות?" (הדמות היא מקרה ללמידה, לא עובדת מסוימת ולא תהליך קיים.)<br><b>שאלה:</b> "מה נרצה שהיא תדע בסוף השבוע הראשון?" אם עולה רשימה ארוכה: "איזה דבר אחד יעזור לה לעבוד מחר בצורה יותר ברורה?"<br>מעבר: "הכניסה לתפקיד היא תחילת הדרך. מה יכול לחזק את הרצון להמשיך גם אחריה?"</aside>
+</section>
+
+<!-- ============ 4 REASONS ============ -->
+<section class="slide" data-title="סיבות להישאר">
+  <div class="kicker a fade">שאלת דיון</div>
+  <h2 class="title a rise" style="--d:.15s">מה בצוות שלנו <span class="gold">מחזק את הרצון להמשיך?</span></h2>
+  <div class="constel">
+    <svg class="lines" viewBox="0 0 1620 600"><g class="ln"><path d="M810 300 L330 120"/><path d="M810 300 L1290 120"/><path d="M810 300 L240 450"/><path d="M810 300 L1380 450"/><path d="M810 300 L810 540"/></g></svg>
+    <div class="me a pop" style="--d:.5s"><svg><use href="#i-user"/></svg></div>
+    <span class="rc step" style="left:330px;top:120px">יחס</span>
+    <span class="rc step" style="left:1290px;top:120px">בהירות</span>
+    <span class="rc step" style="left:240px;top:450px">תנאים</span>
+    <span class="rc step" style="left:1380px;top:450px">שייכות</span>
+    <span class="rc step" style="left:810px;top:540px">התפתחות</span>
+  </div>
+  <aside class="notes"><b>סיבות להישאר (5 דק׳, דקה 7 עד 12).</b> קודם לאסוף רעיונות מהקהל, ורק אז לחשוף את המילים בלחיצות.<br>"בואו נאסוף סיבות אפשריות להישאר: תנאים, יחס, יכולת לבצע עבודה טובה, חיבור לצוות או אפשרות להתפתח. אלה השערות לפתיחת שיחה, וכל עובד עשוי לתת להן משמעות אחרת."<br>"כמנהלים יש לנו ניסיון שעוזר להבחין בדברים, ובאותו זמן כדאי לבדוק עם האדם עצמו מה תומך בו ומה מקשה עליו. גם עובד שאינו מתלונן עשוי להחזיק שאלה שלא מצא זמן להעלות."<br>"לדוגמה, במקום להניח שיש תחושת שייכות כי יש מפגש צוות, אפשר לשאול באילו מצבים העובד מרגיש שיש לו עם מי להתייעץ."<br><b>שאלה:</b> "איך נדע שהדבר שאנחנו מציעים אכן משמעותי לעובד?" אם נאמר "הם לא אומרים שקשה להם": "מתי ניתנת להם הזדמנות נוחה לדבר על כך?"</aside>
+</section>
+
+<!-- ============ 5 THESIS ============ -->
+<section class="slide center" data-title="רגעים קטנים">
+  <h2 class="big words" style="font-weight:300">שימור הוא לא שיחה אחת</h2>
+  <h2 class="big words" style="--d:.8s;font-weight:300">ברגע שמישהי כבר רוצה ללכת.</h2>
+  <div class="a blur" style="--d:2s;margin-top:50px"><h2 class="mega shine" style="font-size:170px">הוא הרבה רגעים קטנים.</h2></div>
+  <aside class="notes"><b>משפט מפתח (חצי דקה).</b> לומר לאט: "שימור הוא לא שיחה אחת ברגע שמישהי כבר רוצה ללכת. הוא הרבה רגעים קטנים: תשובה שחוזרת בזמן, מישהו ששם לב, שאלה ששואלים לפני שמשהו נתקע." לעצור. "ועל הרגעים האלה נדבר היום."</aside>
+</section>
+
+<!-- ============ 6 ROADMAP ============ -->
+<section class="slide" data-title="מפת הדרכים">
+  <div class="kicker a fade">המסע של היום</div>
+  <h2 class="title a rise" style="--d:.15s;margin-bottom:70px">שלוש תחנות של <span class="gold">שימור אקטיבי</span></h2>
+  <div class="grid3">
+    <div class="card glass a rise" style="--d:.4s"><div class="icon"><svg><use href="#i-anchor"/></svg></div><h3><span class="gold">01</span> אמון בשגרה</h3><p>צרכים, זמינות ומענה: הפרטים הקטנים שבונים ביטחון.</p></div>
+    <div class="card glass a rise" style="--d:.6s"><div class="icon"><svg><use href="#i-chat"/></svg></div><h3><span class="gold">02</span> שיחה שמבררת</h3><p>להקשיב למה שנאמר, ולברר את מה שעוד לא ידוע.</p></div>
+    <div class="card glass a rise" style="--d:.8s"><div class="icon"><svg><use href="#i-sprout"/></svg></div><h3><span class="gold">03</span> הכרה וצמיחה</h3><p>הערכה מדויקת, למידה מקצועית ועיקרון אחד ליישום.</p></div>
+  </div>
+  <aside class="notes"><b>מפת דרכים (חצי דקה).</b> "נעבור היום שלוש תחנות: אמון בשגרה, שיחה שמבררת, הכרה וצמיחה. בכל תחנה ניקח כלי אחד שאפשר להשתמש בו כבר השבוע."</aside>
+</section>
+
+<!-- ============ 7 CHAPTER 01 ============ -->
+<section class="slide chapter" data-title="פרק 1">
+  <div class="num">01<span>01</span></div>
+  <div style="max-width:960px">
+    <div class="kicker a fade">פרק ראשון</div>
+    <h2 class="huge words" style="--d:.3s">אמון בשגרה</h2>
+    <p class="sub a blur" style="--d:1.2s;margin-top:30px">צרכים, זמינות ומענה שאפשר לסמוך עליו</p>
+  </div>
+  <aside class="notes"><b>פרק 1.</b> "כדי להרחיב את השאלות שלנו, ניעזר במסגרת מוכרת של צרכים."</aside>
+</section>
+
+<!-- ============ 8 MASLOW ============ -->
+<section class="slide" data-title="מאסלו כעדשה">
+  <div class="kicker a fade">מאסלו כעדשה לשיחה</div>
+  <h2 class="title a rise" style="--d:.15s">לא פירמידה. <span class="gold">חמישה כיווני הקשבה.</span></h2>
+  <div class="maslow a fade" style="--d:.3s">
+    <i class="flat step"></i>
+    <div class="lv l1 glass"><div class="icon"><svg><use href="#i-home"/></svg></div><h3>תנאים בסיסיים</h3><p>"יש לך מה שנחוץ לעבודה?"</p></div>
+    <div class="lv l2 glass"><div class="icon"><svg><use href="#i-anchor"/></svg></div><h3>ביטחון</h3><p>"ברור מה מצופה ממך?"</p></div>
+    <div class="lv l3 glass"><div class="icon"><svg><use href="#i-users"/></svg></div><h3>שייכות</h3><p>"יש לך עם מי להתייעץ?"</p></div>
+    <div class="lv l4 glass"><div class="icon"><svg><use href="#i-star"/></svg></div><h3>הערכה</h3><p>"רואים את התרומה שלך?"</p></div>
+    <div class="lv l5 glass"><div class="icon"><svg><use href="#i-sprout"/></svg></div><h3>מימוש</h3><p>"את לומדת ומשתמשת ביכולות?"</p></div>
+  </div>
+  <aside class="notes"><b>מאסלו (6 דק׳, דקה 12 עד 18).</b> השקף נפתח כפירמידה. בלחיצה הפירמידה "מתפרקת" לחמש כרטיסיות שוות.<br>"המודל של מאסלו מציע דרך לחשוב על צרכים אנושיים. במפגש הזה נשתמש בו כעדשה לשאלות ניהוליות. אנשים יכולים להיות עסוקים בכמה צרכים באותו זמן, ואין צורך למקם עובד על שלב מסוים." (כאן ללחוץ.)<br>"בתנאים בסיסיים נשאל אם יש לאדם מה שנחוץ לעבודה. בביטחון: אם הציפיות והמידע ברורים. בשייכות: אם הוא מרגיש חלק ויודע עם מי להתייעץ. בהערכה: אם התרומה שלו מקבלת הכרה. ובמימוש: אם יש לו אפשרות ללמוד ולהשתמש ביכולותיו."<br><b>תרגול בזוגות (2 דק׳):</b> כל זוג בוחר צורך ומנסח שאלה ניהולית אחת. "איזו שאלה תעזור לברר צורך בלי להניח מראש מה העובד מרגיש?"<br>אם מנסים "לדרג" עובד: "נשתמש בצרכים כדי לנסח שאלה. את החוויה שלו נשמע ממנו." לא להציג את המודל כמבחן או ככלי לניבוי עזיבה.</aside>
+</section>
+
+<!-- ============ 9 TRUST LOOP ============ -->
+<section class="slide" data-title="האמון בפרטים הקטנים">
+  <div class="row" style="align-items:center;gap:80px">
+    <div style="flex:1">
+      <div class="kicker a fade">האמון בפרטים הקטנים</div>
+      <h2 class="title a rise" style="--d:.15s;font-size:84px">מי מטפל בפנייה,<br><span class="gold">ומתי חוזרים עם תשובה?</span></h2>
+      <div class="ask a mask" style="--d:1.4s;margin-top:50px"><small>אפשר לומר כך</small><p>"אני בודקת עם הגורם המתאים, <span class="gold">ואחזור אלייך במועד שסיכמנו.</span>"</p></div>
+    </div>
+    <div class="loop a blur" style="--d:.3s">
+      <svg viewBox="0 0 700 700"><circle class="track" cx="350" cy="350" r="250"/><circle class="runner" r="12"><animateMotion dur="5s" repeatCount="indefinite" path="M350 100 A250 250 0 1 1 349.9 100"/></circle></svg>
+      <div class="ln1 glass" style="right:235px;top:30px"><div class="icon"><svg><use href="#i-q"/></svg></div><b>בירור</b><small>מה בדיוק שואלים?</small></div>
+      <div class="ln1 glass" style="right:19px;top:380px"><div class="icon"><svg><use href="#i-key"/></svg></div><b>אחריות</b><small>מי מלווה את הפנייה?</small></div>
+      <div class="ln1 glass" style="right:451px;top:380px"><div class="icon"><svg><use href="#i-chat"/></svg></div><b>עדכון</b><small>מתי היא תשמע?</small></div>
+    </div>
+  </div>
+  <aside class="notes"><b>סגירת מעגל (4 דק׳, דקה 18 עד 22).</b> "ניקח דוגמה מומצאת: עובדת שואלת על פרט לא ברור בתשלום או בתנאי העבודה. למנהל אין כרגע תשובה, והנושא שייך לגורם מוסמך אחר."<br>"אפשר לומר: 'אני בודקת עם הגורם המתאים מה נדרש כדי לברר את הפנייה. אחזור אלייך במועד שסיכמנו, גם אם באותו רגע יהיה רק עדכון על מצב הטיפול'. כמובן, נקבע מועד שאפשר לעמוד בו ונפעל לפי הכללים הקיימים."<br>"מה שחשוב הוא שהעובדת תדע מי מלווה את הפנייה ומה צפוי בהמשך. בהירות כזאת מאפשרת לה לעקוב בלי להתחיל בכל פעם את הסיפור מחדש."<br><b>שאלה:</b> "מה העובדת צריכה לדעת כשהנושא עובר לטיפול של אדם אחר?" אם נאמר "זה לא אצלי": "מי מטפל, איך פונים ומהו העדכון שאפשר להתחייב אליו?"<br>לא לפרט זכויות או חישובי שכר; אלה נבדקים מול גורם מוסמך.</aside>
+</section>
+
+<!-- ============ 10 AVAILABILITY ============ -->
+<section class="slide" data-title="זמינות שאפשר לסמוך עליה">
+  <div class="kicker a fade">זמינות</div>
+  <h2 class="title a rise" style="--d:.15s">זמינות <span class="gold">שאפשר לסמוך עליה</span></h2>
+  <p class="sub a blur" style="--d:.45s;margin:14px 0 70px">לא "תמיד זמינה". ערוץ ברור ומועד למענה.</p>
+  <div class="flow">
+    <div class="node glass a rise" style="--d:.7s"><div class="icon"><svg><use href="#i-door"/></svg></div><h3>ערוץ פנייה</h3><p>לאן פונים בנושא שוטף?</p></div>
+    <div class="link a fade" style="--d:1s"></div>
+    <div class="node glass a rise" style="--d:1.1s"><div class="icon"><svg><use href="#i-clock"/></svg></div><h3>מועד מענה</h3><p>מתי צפויה תשובה?</p></div>
+    <div class="link a fade" style="--d:1.4s"></div>
+    <div class="node glass a rise" style="--d:1.5s"><div class="icon"><svg><use href="#i-users"/></svg></div><h3>גיבוי</h3><p>ולמי פונים כשאני לא פנויה?</p></div>
+  </div>
+  <aside class="notes"><b>זמינות (4 דק׳, דקה 22 עד 26).</b> "כדי לפנות לעזרה, עובד צריך לדעת מה הערוץ המתאים ומה צפוי אחרי הפנייה. אפשר לברר עם הצוות איך פונים בנושא שוטף, מתי צפוי מענה ולמי פונים כשהכתובת הרגילה אינה זמינה."<br>"זמינות צריכה להתאים גם ליכולת של המנהל. נוכל לקבוע מסגרת ברורה, להסביר אותה ולהחזיק דרך גיבוי. מצבים דחופים דורשים פעולה לפי נוהלי הארגון."<br>"נקודת בדיקה קטנה לכל צוות: עובד חדש נתקל בשאלה יומיומית בזמן שאני בפגישה. האם הוא יודע מה לעשות?"<br><b>שאלה:</b> "מה צריך להיות ברור לעובד כשאני לא פנויה?" אם עולה ציפייה למענה מיידי תמיד: "איזו מסגרת תהיה אמינה וישימה לאורך זמן, ואיזה גיבוי נחוץ?"</aside>
+</section>
+
+<!-- ============ 11 VIDEO: Sinek (optional) ============ -->
+<section class="slide" data-title="סרטון רשות: Sinek">
+  <div class="vid">
+    <div>
+      <div class="kicker a fade">סרטון רשות</div>
+      <h2 class="a rise" style="--d:.2s;font-size:62px">Why good leaders make you feel safe</h2>
+      <div class="by a rise" style="--d:.35s">Simon Sinek · TED</div>
+      <div class="ask a mask" style="--d:.7s"><small>שאלת צפייה</small><p>מה גורם לאנשים <span class="gold">להרגיש בטוחים</span> בצוות?</p></div>
+      <div class="src a fade" style="--d:1.2s">אפשר להקרין קטע קצר. כתוביות בעברית בנגן.</div>
+    </div>
+    <div class="player a blur" style="--d:.4s" data-yt="lmyZMtPVodo"><div class="play"></div><div class="tag">YouTube · TED</div></div>
+  </div>
+  <aside class="notes"><b>סרטון רשות.</b> השקף הזה לא נכלל ב-90 הדקות. אם הקבוצה מהירה, להקרין 3 עד 4 דקות מתוכו. אם אין זמן, פשוט ללחוץ הלאה.<br>"סיינק מדבר על מנהלים שיוצרים 'מעגל ביטחון', שבתוכו אנשים מרגישים שאפשר לשאול, לטעות ולבקש עזרה. בזמן הצפייה, חשבו: מה אצלנו בונה את המעגל הזה בפרטים הקטנים?"</aside>
+</section>
+
+<!-- ============ 12 HINT ============ -->
+<section class="slide center" data-title="רמז הוא תחילת שיחה">
+  <div class="kicker a fade" style="justify-content:center">רמז הוא תחילת שיחה</div>
+  <div class="bigq a blur" style="--d:.3s">״לא משנה, <span class="shine">אני כבר אסתדר</span>״</div>
+  <p class="sub a fade" style="--d:1.3s;margin-top:30px">מה שמענו, ומה אנחנו רק משערים?</p>
+  <div class="row" style="margin-top:70px;justify-content:center;gap:34px">
+    <div class="fhq glass step"><small>עובדה</small><p>זה המשפט שנאמר.</p></div>
+    <div class="fhq glass step"><small>השערה</small><p>אולי נשאר קושי. אולי לא.</p></div>
+    <div class="fhq glass step gold-b"><small>שאלה</small><p>"יש משהו שחשוב שנפתור יחד?"</p></div>
+  </div>
+  <aside class="notes"><b>רמז (4 דק׳, דקה 26 עד 30).</b> "המשפט על המסך הוא 'לא משנה, אני כבר אסתדר'. מה אנחנו יודעים? אנחנו יודעים שזה המשפט שנאמר. אנחנו עדיין לא יודעים למה האדם מתכוון."<br>"יכול להיות שהוא באמת מצא פתרון, ויכול להיות שנשאר קושי. אפשר לפתוח בעדינות: 'שמעתי שאמרת שתסתדרי. האם יש משהו שחשוב שנפתור יחד?' ואז לתת לה אפשרות לענות, וגם לומר שאין צורך כרגע."<br>שלוש לחיצות: עובדה, השערה, שאלה. "ההפרדה עוזרת לנו להיות סקרנים ומדויקים, ושומרת על המקום של העובד להסביר את עצמו."<br><b>שאלה:</b> "איזו תגובה מאפשרת בירור בלי להכניס לעובד מילים לפה?" אם נאמר "ברור שהיא כבר בדרך החוצה": "מה כאן ידוע לנו, ומה נרצה לבדוק איתה?"<br>מעבר: "נראה עכשיו סרטון שמזמין אותנו לשים לב להשפעה של רגעים קטנים."</aside>
+</section>
+
+<!-- ============ 13 CHAPTER 02 ============ -->
+<section class="slide chapter" data-title="פרק 2">
+  <div class="num">02<span>02</span></div>
+  <div style="max-width:960px">
+    <div class="kicker a fade">פרק שני</div>
+    <h2 class="huge words" style="--d:.3s">שיחה שמבררת</h2>
+    <p class="sub a blur" style="--d:1.2s;margin-top:30px">להקשיב למה שנאמר, ולברר את מה שעוד לא ידוע</p>
+  </div>
+  <aside class="notes"><b>פרק 2.</b> "מרגעים קטנים, לשיחות."</aside>
+</section>
+
+<!-- ============ 14 VIDEO: Drew Dudley ============ -->
+<section class="slide" data-title="סרטון: Everyday Leadership">
+  <div class="vid">
+    <div>
+      <div class="kicker a fade">סרטון השראה · כ-6 דקות</div>
+      <h2 class="a rise" style="--d:.2s">Everyday Leadership</h2>
+      <div class="by a rise" style="--d:.35s">Drew Dudley · TED</div>
+      <div class="ask a mask" style="--d:.7s"><small>שאלת צפייה</small><p>איזה <span class="gold">רגע קטן</span> אדם אחר עשוי לזכור?</p></div>
+      <div class="src a fade" style="--d:1.2s">כתוביות בעברית בנגן. לבדוק ניגון לפני המפגש.</div>
+    </div>
+    <div class="player a blur" style="--d:.4s" data-yt="uAy6EawKKME"><div class="play"></div><div class="tag">YouTube · 6:00</div></div>
+  </div>
+  <aside class="notes"><b>סרטון (7 דק׳, דקה 30 עד 37).</b> "נראה את ההרצאה הקצרה Everyday Leadership של דרו דדלי. בזמן הצפייה חשבו על מחווה של אדם אחר שנשארה איתכם. אין צורך לשתף את הסיפור עצמו; אפשר לקחת ממנו רק רעיון לפעולה ניהולית."<br>"השאלה שלנו: איזה רגע קטן אדם אחר עשוי לזכור, ואיך אפשר לפנות לו מקום בשגרה?"<br>ללחוץ על הנגן. אם אין ניגון: לתת דקה שקטה להיזכר במחווה ולבחור פעולה, ולעבור לשקף הבא. לא לכפות זיכרון אישי.</aside>
+</section>
+
+<!-- ============ 15 THE MOMENT ============ -->
+<section class="slide center" data-title="מישהו זוכר את הרגע הזה">
+  <div class="moment a pop" style="--d:.2s"><i></i><i></i><i></i></div>
+  <div class="kicker a fade" style="--d:.6s;justify-content:center">מישהו זוכר את הרגע הזה</div>
+  <h2 class="title words" style="--d:.9s;font-weight:300">מה עשו <b class="gold" style="font-weight:900">עבורכם,</b></h2>
+  <h2 class="title words" style="--d:1.6s">ומה אפשר לעשות עבור עובד?</h2>
+  <div class="step" style="margin-top:56px"><span class="chip" style="font-size:30px">השיתוף לבחירתכם · הזיכרון יכול להישאר פרטי</span></div>
+  <aside class="notes"><b>הרגע (3 דק׳, דקה 37 עד 40).</b> "לפעמים אנחנו זוכרים משפט או מחווה הרבה אחרי שהאדם שאמר אותם שכח את הרגע. מי שרוצה יכול לשתף פעולה אחת כזאת, בלי לספר את כל הסיפור."<br>"אחר כך אבקש מכל אחד לכתוב משהו קטן שאפשר לעשות השבוע: לשאול שאלה שלא הספקנו לשאול, לתת הכרה על עבודה מסוימת או לחזור לפנייה שנשארה פתוחה."<br><b>שאלה:</b> "איזו פעולה קטנה אתם יכולים לבחור לשבוע הקרוב?" אם עולה מחווה גדולה שדורשת תקציב: "איזה חלק ממנה נמצא כבר היום בטווח האחריות שלכם?"<br>מעבר: "נעבור לתרגול שבו נקשיב למה שנאמר ונברר את מה שעדיין לא ידוע."</aside>
+</section>
+
+<!-- ============ 16 ACTIVITY SETUP ============ -->
+<section class="slide" data-title="המשפט שלא נאמר: חלוקה">
+  <div class="kicker a fade">פעילות</div>
+  <h2 class="big a rise" style="--d:.15s">המשפט <span class="shine">שלא נאמר</span></h2>
+  <p class="sub a blur" style="--d:.45s;margin:10px 0 60px">שתי קבוצות. שני מקרים. שיחת בירור.</p>
+  <div class="groups">
+    <div class="grp glass a rise" style="--d:.7s"><h3>קבוצה א</h3><div class="ppl"><span class="p sp"></span><span class="p sp"></span><span class="p ls"></span><span class="p ls"></span><span class="p ls"></span></div></div>
+    <div class="grp glass a rise" style="--d:.95s"><h3>קבוצה ב</h3><div class="ppl"><span class="p sp"></span><span class="p sp"></span><span class="p ls"></span><span class="p ls"></span><span class="p ls"></span></div></div>
+  </div>
+  <div class="legend a fade" style="--d:1.4s"><span><i class="p sp"></i>שניים בשיחה: עובד ומנהל</span><span><i class="p ls"></i>שלושה מקשיבים ומתעדים</span></div>
+  <aside class="notes"><b>חלוקה (2 דק׳, דקה 40 עד 42).</b> "הפעילות נקראת 'המשפט שלא נאמר'. נתחלק לשתי קבוצות של חמישה. בכל קבוצה שניים ינהלו שיחה בתפקידי עובד ומנהל, ושלושה יקשיבו כצופים."<br>"תקבלו מקרה דמיוני. לשני הצדדים יש מידע מעט שונה. הצופים ישימו לב למה ידוע, מה עדיין השערה, איזו שאלה עזרה ומה אפשר לעשות בהמשך. המטרה היא לברר יחד, לא לפתור הכול בארבע דקות."<br>למנהל נותנים רק את משפט הפתיחה; לדמות העובד גם את הרקע. אם יש פחות מעשרה, להתאים את מספר הצופים ולשמור שני דוברים בכל קבוצה.</aside>
+</section>
+
+<!-- ============ 17 CASES ============ -->
+<section class="slide" data-title="שלושה מקרים">
+  <div class="kicker a fade">המקרים · כל קבוצה בוחרת אחד</div>
+  <h2 class="title a rise" style="--d:.15s;margin-bottom:50px">משפט פתיחה אחד. <span class="gold">ומה מאחוריו?</span></h2>
+  <div class="grid3">
+    <div class="flip a rise no-adv" style="--d:.5s"><div class="in">
+      <div class="face glass front"><div class="letter">א</div><div class="quote" style="margin-top:30px">"אני אוהבת את העבודה עם הילדים, אבל בתקופה האחרונה קשה לי לסיים את כל מה שמצופה ממני."</div><div class="hint">לחשוף רק בעיבוד</div></div>
+      <div class="face glass back"><div class="letter">א</div><div class="role">מאחורי המשפט</div><div class="secret">סדרי העדיפויות אינם ברורים לה, והיא רוצה לברר מה צריך לקבל קדימות.</div></div>
+    </div></div>
+    <div class="flip a rise no-adv" style="--d:.7s"><div class="in">
+      <div class="face glass front"><div class="letter">ב</div><div class="quote" style="margin-top:30px">"אני לא בטוח שאמשיך בשנה הבאה."</div><div class="hint">לחשוף רק בעיבוד</div></div>
+      <div class="face glass back"><div class="letter">ב</div><div class="role">מאחורי המשפט</div><div class="secret">חשוב לו ללמוד, אך הוא לא רואה מה יכול להיות הצעד המקצועי הבא.</div></div>
+    </div></div>
+    <div class="flip a rise no-adv" style="--d:.9s"><div class="in">
+      <div class="face glass front"><div class="letter">ג</div><div class="quote" style="margin-top:30px">"עזבי, אני כבר אסתדר."</div><div class="hint">לחשוף רק בעיבוד</div></div>
+      <div class="face glass back"><div class="letter">ג</div><div class="role">מאחורי המשפט</div><div class="secret">ביקשה הבהרה בנושא מנהלי, ולא ברור לה מי מטפל ומתי תקבל עדכון.</div></div>
+    </div></div>
+  </div>
+  <aside class="notes"><b>המקרים.</b> על המסך רק משפטי הפתיחה, שגם המנהלים מקבלים. את הרקע מקבלת רק דמות העובד, בכרטיס מודפס. <b>לא להפוך את הכרטיסים לפני העיבוד</b>; בעיבוד ללחוץ על כרטיס כדי לחשוף מה היה מאחורי המשפט. כל המקרים מומצאים.<br>"המטרה היא לברר את החוויה ולנסח המשך אפשרי, בלי לקבוע מראש מה העובד חושב ובלי להבטיח ששיחה אחת תמנע עזיבה."</aside>
+</section>
+
+<!-- ============ 18 ACTIVITY TIMER ============ -->
+<section class="slide" data-title="פעילות: 12 דקות" style="padding-top:90px">
+  <div class="row" style="align-items:center;gap:80px">
+    <div class="timer a pop no-adv" style="--d:.3s" id="timer" data-min="12" title="לחיצה: הפעלה / עצירה. לחיצה כפולה: איפוס">
+      <svg viewBox="0 0 380 380"><circle class="bg" cx="190" cy="190" r="175"/><circle class="fg" cx="190" cy="190" r="175"/></svg>
+      <div class="t">12:00</div><div class="h">לחצו להפעלה</div>
+    </div>
+    <div style="flex:1">
+      <div class="kicker a fade">פעילות · המשפט שלא נאמר</div>
+      <div class="fq4">
+        <div class="glass a rise" style="--d:.4s"><b>עובדה</b><span>מה באמת נאמר?</span></div>
+        <div class="glass a rise" style="--d:.55s"><b>השערה</b><span>מה אנחנו רק מניחים?</span></div>
+        <div class="glass a rise" style="--d:.7s"><b>שאלה</b><span>מה יעזור לבדוק?</span></div>
+        <div class="glass a rise" style="--d:.85s"><b>פעולה</b><span>מה הצעד הבא?</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sched a fade" style="--d:1.1s">
+    <div style="flex:2"><b>0-2</b>קריאה</div><div style="flex:3"><b>2-5</b>הכנת שאלות</div><div style="flex:4"><b>5-9</b>סימולציה</div><div style="flex:2"><b>9-11</b>משוב</div><div style="flex:1.4"><b>11-12</b>צעד</div>
+  </div>
+  <aside class="notes"><b>פעילות (12 דק׳, דקה 42 עד 54).</b> ללחוץ על הטיימר להפעלה (לחיצה כפולה מאפסת).<br>"בשלב הראשון קראו את המשפט וכתבו מה באמת נאמר בו. אחר כך ציינו מה אתם משערים, ונסחו שאלות שיאפשרו לבדוק את ההשערה. בשיחה עצמה תנו לעובד להסביר את החוויה. בסוף נסו להסכים על צעד אחד אפשרי או על בירור נוסף שנדרש."<br>0 עד 2: קריאת הכרטיסים בנפרד וסימון עובדה והשערה. 2 עד 5: המנהל והצופים מכינים שאלות, העובד מתכונן. 5 עד 9: סימולציה. 9 עד 11: משוב משלושת הצופים. 11 עד 12: כתיבת צעד, שותפים ומועד לבדיקה.<br>לצופים: "באיזה רגע העובד קיבל אפשרות להסביר או לתקן הנחה?" אם השיחה נעצרת, להציע למנהל: "מה הכי מקשה עלייך כרגע?"</aside>
+</section>
+
+<!-- ============ 19 USEFUL CONVERSATION ============ -->
+<section class="slide" data-title="מה הופך שיחה למועילה">
+  <div class="kicker a fade">עיבוד</div>
+  <h2 class="title a rise" style="--d:.15s;margin-bottom:24px">העובד יודע <span class="gold">מה סוכם ומה יקרה בהמשך</span></h2>
+  <p class="sub a blur" style="--d:.4s;margin-bottom:60px">שלושה רכיבים לסיכום שיחה</p>
+  <div class="flow">
+    <div class="node glass step"><div class="icon"><svg><use href="#i-ear"/></svg></div><h3>מה הבנו</h3><p>"זה מה ששמעתי ממך"</p></div>
+    <div class="link"></div>
+    <div class="node glass step"><div class="icon"><svg><use href="#i-check"/></svg></div><h3>מה סיכמנו</h3><p>"זה הדבר שנבדוק עכשיו"</p></div>
+    <div class="link"></div>
+    <div class="node glass step"><div class="icon"><svg><use href="#i-clock"/></svg></div><h3>מה ההמשך</h3><p>"וזה המועד שבו נחזור לדבר"</p></div>
+  </div>
+  <aside class="notes"><b>עיבוד (4 דק׳, דקה 54 עד 58).</b> כל קבוצה משתפת בקצרה שאלה שעזרה לשיחה וצעד שעליו אפשר להתקדם. כאן אפשר להפוך את כרטיס המקרה בשקף הקודם.<br>"בסיום שיחה כדאי שהעובד יוכל לומר במילים שלו מה הבנו ומה סוכם. אפשר לסכם: 'זה מה ששמעתי ממך, זה הדבר שנבדוק עכשיו וזה המועד שבו נחזור לדבר. האם זה משקף את מה שחשוב לך?'"<br>"לעיתים יתברר שצריך זמן, סמכות או משאבים נוספים. גם אז אפשר להסכים מהו הבירור הבא ולעדכן באופן ברור."<br><b>שאלה:</b> "האם העובד יודע מה יקרה אחרי שהשיחה תסתיים?" אם הצעד הוא "להיות יותר קשובים": "מה תהיה הפעולה הראשונה, מי יעשה אותה ומתי נחזור לבדוק?"</aside>
+</section>
+
+<!-- ============ 20 STAY CONVERSATION ============ -->
+<section class="slide" data-title="שיחת הישארות">
+  <div class="row" style="align-items:center;gap:70px">
+    <div style="flex:none;width:560px;text-align:center">
+      <svg class="chairs a blur" style="--d:.3s" viewBox="0 0 560 420">
+        <path d="M60 110 V330 M60 250 H190 V330 M60 120 C 90 150, 92 210, 66 246"/>
+        <path d="M500 110 V330 M500 250 H370 V330 M500 120 C 470 150, 468 210, 494 246"/>
+        <path class="tbl" d="M235 210 H325 M280 210 V330 M250 330 H310"/>
+        <circle class="cup" cx="280" cy="196" r="9"/>
+      </svg>
+      <div class="kicker a fade" style="--d:.5s;justify-content:center;margin-top:20px">שיחת הישארות</div>
+      <h2 class="title a rise" style="--d:.6s;font-size:76px">שני כיסאות<br><span class="gold">בגובה שווה</span></h2>
+    </div>
+    <div class="qgrid" style="flex:1">
+      <div class="qb glass step">מה עוזר לך כאן?</div>
+      <div class="qb glass step">מה גוזל ממך מאמץ מיותר?</div>
+      <div class="qb glass step">מה היית רוצה ללמוד?</div>
+      <div class="qb glass step">מה כדאי שנשנה קודם?</div>
+    </div>
+  </div>
+  <aside class="notes"><b>שיחת הישארות (5 דק׳, דקה 58 עד 63).</b> "אפשר לקבוע שיחה קצרה ומוסכמת כדי להבין את חוויית העבודה בזמן שהיא מתרחשת. נפתח בהסבר: 'חשוב לי להבין מה עוזר לך לעבוד כאן היטב ומה כדאי לשפר'."<br>ארבע לחיצות, שאלה בכל פעם. "אין חובה להספיק את כולן; נקשיב למה שדורש העמקה."<br>"בסוף נשקף את מה ששמענו ונבדוק מה אפשר לעשות. נציין מה בסמכותנו ומה דורש בדיקה, ונחליט איך חוזרים לנושא משמעותי."<br><b>תרגול בזוג (2 דק׳):</b> "איזו מבין השאלות הייתם רוצים לשאול עובד, ואיזו שאלת המשך תוסיף עומק?" אם עולה חשש "נפתח רשימת בקשות": "אפשר להקשיב ולברר, ואז להסביר בצורה ברורה מה אפשרי ומה דורש בדיקה."</aside>
+</section>
+
+<!-- ============ 21 CHAPTER 03 ============ -->
+<section class="slide chapter" data-title="פרק 3">
+  <div class="num">03<span>03</span></div>
+  <div style="max-width:960px">
+    <div class="kicker a fade">פרק שלישי</div>
+    <h2 class="huge words" style="--d:.3s">הכרה וצמיחה</h2>
+    <p class="sub a blur" style="--d:1.2s;margin-top:30px">הערכה מדויקת, למידה מקצועית וכניסה מסודרת לתפקיד</p>
+  </div>
+  <aside class="notes"><b>פרק 3.</b> "נפנה עכשיו לרכיב שאפשר לדייק בתוך שיחה יומיומית: הדרך שבה אנחנו נותנים הערכה."</aside>
+</section>
+
+<!-- ============ 22 APPRECIATION ============ -->
+<section class="slide" data-title="הערכה מדויקת">
+  <div class="kicker a fade">הערכה מדויקת</div>
+  <h2 class="title a rise" style="--d:.15s;margin-bottom:50px">מעשה שראיתי, <span class="gold">והתרומה שלו</span></h2>
+  <div class="vague a rise" style="--d:.5s"><span class="strike auto" style="--d:1.3s">"את מדהימה!"</span><small>נעים לשמוע. אבל על מה?</small></div>
+  <div class="precise glass a blur" style="--d:1.8s">
+    "ראיתי ש<span class="hl act">סיכמת לצוות את ההחלטות מהישיבה</span>.
+    <span class="hl con">זה עזר לכולנו לדעת איך להמשיך.</span>"
+  </div>
+  <div class="row step" style="margin-top:40px;gap:30px"><span class="chip">המעשה שראיתי</span><span class="chip tchip">התרומה שלו</span></div>
+  <aside class="notes"><b>הערכה (4 דק׳, דקה 63 עד 67).</b> "כשנותנים הערכה, אפשר להתחיל במעשה שראינו ולציין את התרומה שלו. דוגמה מומצאת: 'ראיתי שסיכמת לצוות את ההחלטות מהישיבה. זה עזר לכולנו להבין איך להמשיך. תודה על הסדר שיצרת'."<br>"כך העובד יודע למה שמנו לב ומה היה מועיל. אפשר להתאים גם את הדרך: יש מי שנוח לו לקבל הכרה מול הצוות ויש מי שמעדיף שיחה פרטית. אפשר לברר את ההעדפה."<br><b>תרגול (דקה):</b> לנסח משפט קצר על התנהגות מקצועית נצפית, אפשר בדיוני. לא לדרוש שמות.<br><b>שאלה:</b> "על איזה מעשה מסוים תרצו לתת הכרה, ומה הוא אפשר לצוות?" אם הניסוח הוא "את מדהימה": "מה ראיתי שעשית, ואיך זה תרם?"</aside>
+</section>
+
+<!-- ============ 23 GROWTH ============ -->
+<section class="slide" data-title="צמיחה לפי מקצוע">
+  <div class="row" style="align-items:center;gap:70px">
+    <svg class="branch a fade" style="--d:.2s" viewBox="0 0 300 760">
+      <path class="stem" d="M150 760 C 150 640, 110 560, 140 460 C 170 360, 120 280, 150 180 C 165 120, 160 70, 150 20"/>
+      <ellipse class="leaf" style="--d:1.6s" cx="100" cy="550" rx="32" ry="12" transform="rotate(30)"/>
+      <ellipse class="leaf" style="--d:1.9s" cx="178" cy="410" rx="32" ry="12" transform="rotate(-30)"/>
+      <ellipse class="leaf" style="--d:2.2s" cx="112" cy="280" rx="32" ry="12" transform="rotate(30)"/>
+      <ellipse class="leaf" style="--d:2.5s" cx="184" cy="150" rx="32" ry="12" transform="rotate(-30)"/>
+      <circle class="bud" cx="150" cy="20" r="12"/>
+    </svg>
+    <div style="flex:1">
+      <div class="kicker a fade">צמיחה לפי מקצוע</div>
+      <h2 class="title a rise" style="--d:.15s;margin-bottom:46px;font-size:78px">צורך מקצועי, <span class="gold">ותוכנית שאפשר ליישם</span></h2>
+      <div class="gt">
+        <div class="gh a fade" style="--d:.4s"><span>צורך מקצועי</span><span>מענה אפשרי</span><span>תנאים ליישום</span></div>
+        <div class="gr glass a right" style="--d:.7s"><span>העמקה בכלי מקצועי</span><span>למידת עמיתים או הדרכה</span><span>זמן, ליווי והזדמנות לתרגל</span></div>
+        <div class="gr glass empty a right" style="--d:1s"><span>?</span><span>?</span><span>?</span></div>
+      </div>
+      <p class="src a fade" style="--d:1.4s">השורה הראשונה היא דוגמה כללית. את השנייה נמלא יחד.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>צמיחה (5 דק׳, דקה 67 עד 72).</b> "כדי לחשוב על התפתחות מקצועית, נתחיל מצורך שמבררים עם העובד או עם הצוות. הוא יכול להיות כלי מקצועי להעמקה, למידת עמיתים או שיפור של תהליך מנהלי."<br>"אחרי שהוגדר הצורך, נבדוק איזה מענה מתאים ומה יאפשר ליישם אותו. למשל, למידה בתחום מסוים תדרוש גם זמן, מסגרת מקצועית מתאימה ואפשרות לחזור ולתרגל. כל מענה כפוף למשאבים ולמה שאושר."<br>למלא בעל פה את השורה השנייה בדוגמה כללית, ולשאול איך נברר בהמשך אם הלמידה סייעה בעבודה.<br><b>שאלה:</b> "מה צריך לקרות אחרי מפגש למידה כדי שתהיה אפשרות להשתמש במה שנלמד?" אם ההצעה היא רק "עוד יום עיון": "באיזה צורך הוא עונה, ואיזה זמן או ליווי יידרשו ליישום?"</aside>
+</section>
+
+<!-- ============ 24 ONBOARDING ============ -->
+<section class="slide" data-title="כניסה מסודרת לתפקיד">
+  <div class="kicker a fade">חוזרים לעובדת מהפתיחה</div>
+  <h2 class="title a rise" style="--d:.15s;margin-bottom:24px">כניסה מסודרת <span class="gold">לתפקיד</span></h2>
+  <p class="sub a blur" style="--d:.4s;margin-bottom:70px">שלושה עוגנים לתכנון מקומי</p>
+  <div class="journey jr3">
+    <div class="stop a rise" style="--d:.8s"><div class="dot"><svg><use href="#i-user"/></svg></div><h3>יום ראשון</h3><p>איש קשר: כתובת לפנייה</p></div>
+    <div class="stop a rise" style="--d:1.2s"><div class="dot"><svg><use href="#i-compass"/></svg></div><h3>שבוע ראשון</h3><p>תיאום ציפיות וסדרי עדיפויות</p></div>
+    <div class="stop a rise" style="--d:1.6s"><div class="dot"><svg><use href="#i-chat"/></svg></div><h3>חודש ראשון</h3><p>בדיקת התאקלמות: מה ברור, מה מקשה</p></div>
+  </div>
+  <aside class="notes"><b>קליטה (3 דק׳, דקה 72 עד 75).</b> "נחזור לעובדת מהפתיחה. הצענו לחשוב על היום הראשון, השבוע הראשון והחודש הראשון. אפשר להשתמש בהם כעוגנים לתכנון מקומי."<br>"ביום הראשון נוודא שיש כתובת לפנייה ותנאים להתחלה. בשבוע הראשון נברר ציפיות וסדרי עדיפויות. בתום חודש נעצור לשאול מה כבר ברור, מה עדיין מקשה ואיזה מענה נחוץ." (אלה עוגנים מוצעים, לא תיאור של נוהל קיים.)<br><b>שאלה:</b> "באיזה עוגן נחוצה הגדרה ברורה יותר של מי אחראי?" אם עולה "כבר מסבירים הכול ביום הראשון": "איך מגלים בהמשך אילו שאלות עלו רק אחרי תחילת העבודה?"</aside>
+</section>
+
+<!-- ============ 25 MANAGEMENT QUESTIONS ============ -->
+<section class="slide" data-title="שאלות הנהלה על שימור">
+  <div class="kicker a fade">שאלות הנהלה</div>
+  <h2 class="title a rise" style="--d:.15s;margin-bottom:56px">מה כבר עובד, <span class="gold">והיכן חסר לנו מידע?</span></h2>
+  <div class="vs">
+    <div class="col glass a right" style="--d:.4s">
+      <h3 class="teal">מה כבר עובד</h3>
+      <ul class="blank"><li>דוגמה מהחדר</li><li>דוגמה מהחדר</li><li>דוגמה מהחדר</li></ul>
+    </div>
+    <div class="mid a pop" style="--d:1s"><span>?</span></div>
+    <div class="col glass new a left" style="--d:1.2s">
+      <h3 class="gold">היכן חסר לנו מידע</h3>
+      <ul><li>באילו רגעים עובד חדש אינו יודע למי לפנות?</li><li>איזה צורך מקצועי העובדים היו רוצים שנבחן?</li></ul>
+    </div>
+  </div>
+  <aside class="notes"><b>שאלות הנהלה (3 דק׳, דקה 75 עד 78).</b> "אני מזמינה אותנו להפריד בין מה שאנחנו כבר יודעים מתוך הניסיון לבין מידע שהיינו רוצים לברר."<br>"ננסח שאלת בירור אחת. למשל: 'באילו רגעים עובד חדש אינו יודע למי לפנות?' או 'איזה צורך מקצועי העובדים היו רוצים שנבחן?'. השאלה צריכה לעזור ללמוד ולהחליט מה לבדוק בהמשך."<br>"כאן נישאר ברמת התופעה והלמידה. כשיש צורך לטפל במקרה אישי, נבחר לו מסגרת מתאימה ומכבדת." בלי השוואות בין אנשים או יחידות.<br><b>שאלה:</b> "על איזו שאלה אחת כדאי לנו לאסוף מידע לפני שמחליטים על מענה?"</aside>
+</section>
+
+<!-- ============ 26 ONE PRINCIPLE ============ -->
+<section class="slide" data-title="עיקרון אחד ליישום">
+  <div class="row" style="align-items:center;gap:90px">
+    <div style="flex:1">
+      <div class="kicker a fade">עיקרון אחד ליישום</div>
+      <h2 class="big a rise" style="--d:.15s">מה מתאים<br><span class="shine">למסגרת שלי?</span></h2>
+      <p class="sub a blur" style="--d:.6s;margin-top:30px">דקה של כתיבה שקטה. פעולה אחת שביכולתי להתחיל.</p>
+    </div>
+    <div class="pcard a drop" style="--d:.5s">
+      <div class="pc-h"><img src="assets/logo.png" alt=""><span>הכרטיס שלי</span></div>
+      <div class="pc-f"><b>הבחירה שלי</b><i></i></div>
+      <div class="pc-f"><b>התועלת הרצויה</b><i></i></div>
+      <div class="pc-f"><b>הצעד הראשון</b><i></i></div>
+    </div>
+  </div>
+  <aside class="notes"><b>עיקרון אחד (4 דק׳, דקה 78 עד 82).</b> "קחו דקה ובחרו פעולה שתרצו לבדוק במסגרת שלכם. כתבו מה אתם בוחרים לעשות, מה הייתם רוצים להבין או לשפר ומהו הצעד הראשון."<br>"אפשר לבחור שיחת בירור, מעקב אחרי פנייה פתוחה או הכרה בתרומה. כדאי שהצעד יהיה מספיק ברור כדי שתדעו אם ביצעתם אותו. אם נדרש אישור או שותף, כתבו זאת."<br>להשאיר זמן שקט אמיתי. "אין צורך להתחייב בשם עובד או להבטיח תוצאה."<br><b>שאלה:</b> "מה תהיה הפעולה הראשונה שלכם, ומתי תבדקו מה קרה בעקבותיה?" אם נבחרה מטרה רחבה כמו "לשפר את השימור": "עם מי תרצו לשוחח ועל מה?"</aside>
+</section>
+
+<!-- ============ 27 PEER LEARNING ============ -->
+<section class="slide" data-title="למידה בין עמיתים">
+  <div class="row" style="align-items:center;gap:60px">
+    <canvas id="net" width="860" height="760" class="a fade" style="--d:.2s"></canvas>
+    <div style="flex:1">
+      <div class="kicker a fade">למידה בין עמיתים</div>
+      <h2 class="big a rise" style="--d:.15s;font-size:100px">איזו תובנה <span class="shine">התחדדה לי</span> בזכות השיחה?</h2>
+      <p class="sub a blur" style="--d:.7s;margin-top:34px">דקה וחצי בזוגות. משפט אחד מכל זוג.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>עמיתים (5 דק׳, דקה 82 עד 87).</b> "נחזור לחמישה זוגות. שתפו תובנה אחת שהתחדדה לכם במהלך המפגש, ובחרו יחד משפט שהייתם רוצים לקחת ממנו לשגרת הניהול."<br>"נשמע שניים או שלושה משפטים במליאה ונראה מה משותף להם. יש כאן בחדר ניסיון ממסגרות שונות, והשיתוף מאפשר לנו להרחיב את השאלות."<br>אם עולה סיפור ארוך: "איזה משפט מתוך הסיפור היית רוצה שכולנו ניקח?"<br>מעבר: "נסיים עם האנשים שמאפשרים את השליחות של הארגון מדי יום."</aside>
+</section>
+
+<!-- ============ 28 CLOSING ============ -->
+<section class="slide center" data-title="סיום" data-cover>
+  <div class="sky-wrap">
+    <div class="beam"></div>
+    <svg class="win" viewBox="0 0 400 440">
+      <path class="lit" d="M70 420 V190 A130 130 0 0 1 330 190 V420 Z"/>
+      <path d="M70 420 V190 A130 130 0 0 1 330 190 V420 Z"/>
+      <path d="M200 60 V420 M70 270 H330"/>
+      <path class="br" d="M118 420 C 128 372, 160 352, 168 312 C 176 272, 204 250, 236 214 C 252 196, 262 176, 266 150"/>
+      <ellipse class="leaf" style="--d:2.2s" cx="150" cy="350" rx="20" ry="9" transform="rotate(-30)"/>
+      <ellipse class="leaf" style="--d:2.4s" cx="190" cy="282" rx="20" ry="9" transform="rotate(25)"/>
+      <ellipse class="leaf" style="--d:2.6s" cx="236" cy="236" rx="18" ry="8" transform="rotate(-40)"/>
+      <ellipse class="leaf" style="--d:2.8s" cx="262" cy="168" rx="16" ry="7" transform="rotate(30)"/>
+    </svg>
+  </div>
+  <div style="margin-top:320px">
+    <h2 class="title words" style="--d:1.2s;font-weight:300">מי שרואים את הילדים,</h2>
+    <h2 class="huge words" style="--d:2s">צריכים להרגיש <span class="shine">שרואים גם אותם.</span></h2>
+    <div class="step" style="margin-top:50px"><p class="sub" style="font-family:Frank,serif;color:var(--gold-l)">מי בצוות שלי צריך להרגיש השבוע שרואים אותו?</p></div>
+  </div>
+  <aside class="notes"><b>סיום (3 דק׳, דקה 87 עד 90).</b> "אנשי הצוות פוגשים ילדים ומשפחות ברגעים משמעותיים. לתנאים שבהם הם עובדים, לשאלות שלהם וליכולת שלהם להתפתח יש מקום בתוך האחריות הניהולית שלנו."<br>להאט: "אני רוצה להשאיר אותנו עם המשפט: מי שרואים את הילדים, צריכים להרגיש שרואים גם אותם." רגע שקט.<br>ללחוץ לשאלה: "קחו רגע לכתוב לעצמכם למי תרצו לפנות השבוע ומה תרצו לברר או לומר. זה יכול להישאר אצלכם. תודה על הנוכחות, על הכנות ועל הניסיון שהבאתם לשיחה."</aside>
+</section>
+
+  <div id="notesbox"></div>
+  <div id="bar"><div class="brand"><img src="assets/logo.png" alt=""><span>צהר הלב - מרחב דרום · סוד השימור האקטיבי</span></div><div class="num" id="num"></div></div>
+  <div id="progress"></div>
+</div>
+</div>
+<div id="rot">לצפייה נוחה סובבו את הטלפון לרוחב</div>
+<div id="nav"><button id="bNext" title="הבא">‹</button><button id="bPrev" title="הקודם">›</button></div>
+<div id="help">→ / רווח: הבא · ←: הקודם · N: הערות · P: חלון מרצה · F: מסך מלא</div>
+
+<script>
+(()=>{
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+let cur=0;
+
+/* scale stage */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* split words */
+document.querySelectorAll('.words').forEach(el=>{
+  const base=parseFloat(getComputedStyle(el).getPropertyValue('--d'))||0;
+  let i=0;
+  const walk=node=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const parts=n.textContent.split(/(\s+)/);const frag=document.createDocumentFragment();
+        parts.forEach(p=>{ if(!p)return; if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p));return;}
+          const s=document.createElement('span');s.className='w';s.textContent=p;s.style.setProperty('--wd',(base+i*0.11)+'s');i++;frag.appendChild(s);});
+        n.replaceWith(frag);
+      } else if(n.nodeType===1 && !n.classList.contains('w')){
+        if(n.classList.contains('shine')||n.classList.contains('outline')){n.classList.add('w');n.style.setProperty('--wd',(base+i*0.11)+'s');i++;}
+        else walk(n);
+      }
+    });
+  };
+  walk(el);
+});
+
+/* steps */
+const stepsOf=s=>[...s.querySelectorAll('.step')];
+function resetSteps(s,showAll){stepsOf(s).forEach(x=>x.classList.toggle('shown',!!showAll));}
+
+/* counters */
+function runCounters(s){s.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;const t0=performance.now();const dur=to>10?2200:900;const delay=900;
+  el.textContent='0';
+  const tick=t=>{const p=Math.min(1,Math.max(0,(t-t0-delay)/dur));const e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1&&s.classList.contains('active'))requestAnimationFrame(tick);};requestAnimationFrame(tick);});}
+
+/* notes */
+const notesbox=document.getElementById('notesbox');
+function notesHTML(i){const n=slides[i].querySelector('.notes');return n?n.innerHTML:'';}
+
+/* go */
+function go(i,opts={}){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  const prev=slides[cur];
+  if(prev!==slides[i]){prev.classList.remove('active');}
+  stopVideos(prev);
+  cur=i;const s=slides[i];
+  s.classList.remove('active');void s.offsetWidth;s.classList.add('active');
+  resetSteps(s,opts.allSteps);
+  document.body.classList.toggle('cover',s.hasAttribute('data-cover'));
+  document.getElementById('num').textContent=`${i+1} / ${slides.length}`;
+  document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';
+  notesbox.innerHTML=notesHTML(i);
+  runCounters(s);
+  if(s.querySelector('#net'))netT0=performance.now();
+  history.replaceState(null,'','#'+(i+1));
+  syncPresenter();
+}
+function next(){const s=slides[cur];const hidden=stepsOf(s).filter(x=>!x.classList.contains('shown'));
+  if(hidden.length){hidden[0].classList.add('shown');syncPresenter();return;}
+  if(cur<slides.length-1)go(cur+1);}
+function prev(){const s=slides[cur];const shown=stepsOf(s).filter(x=>x.classList.contains('shown'));
+  if(shown.length){shown[shown.length-1].classList.remove('shown');syncPresenter();return;}
+  if(cur>0)go(cur-1,{allSteps:true});}
+
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea'))return;
+  const k=e.key;
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+  else if(k==='n'||k==='N'||k==='מ')notesbox.classList.toggle('on');
+  else if(k==='f'||k==='F'||k==='כ'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='p'||k==='P'||k==='פ')openPresenter();
+});
+document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
+let tx=null,ty=null;addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0];const dx=t.clientX-tx,dy=t.clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx>0?next():prev();}},{passive:true});
+let mt;addEventListener('mousemove',()=>{document.body.classList.add('mouse');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mouse'),2200);});
+
+/* tilt cards */
+stage.addEventListener('mousemove',e=>{const c=e.target.closest('.tilt');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(10px)`;});
+stage.addEventListener('mouseout',e=>{const c=e.target.closest('.tilt');if(c&&!c.contains(e.relatedTarget))c.style.transform='';});
+
+/* flip cards */
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('on')));
+
+/* video players */
+document.querySelectorAll('.player').forEach(p=>{
+  const id=p.dataset.yt;
+  p.style.backgroundImage=`url(https://img.youtube.com/vi/${id}/maxresdefault.jpg)`;
+  p.addEventListener('click',()=>{
+    if(p.querySelector('iframe'))return;
+    const url=`https://www.youtube.com/watch?v=${id}`;
+    if(!/^https?:/.test(location.protocol)){window.open(url,'_blank');return;}
+    const f=document.createElement('iframe');
+    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1&cc_lang_pref=iw&hl=iw`;
+    f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    p.appendChild(f);
+  });
+});
+function stopVideos(s){s.querySelectorAll('.player iframe').forEach(f=>f.remove());}
+
+/* timer */
+const tm=document.getElementById('timer');
+if(tm){const total=+tm.dataset.min*60;let left=total,run=null;const fg=tm.querySelector('.fg'),t=tm.querySelector('.t'),h=tm.querySelector('.h');const C=2*Math.PI*175;fg.style.strokeDasharray=C;
+  const draw=()=>{t.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;fg.style.strokeDashoffset=C*(1-left/total);};
+  draw();
+  tm.addEventListener('click',()=>{if(run){clearInterval(run);run=null;h.textContent='בהשהיה';}else{h.textContent='רץ';run=setInterval(()=>{left=Math.max(0,left-1);draw();if(!left){clearInterval(run);run=null;h.textContent='הזמן נגמר';tm.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:600,iterations:4});}},1000);}});
+  tm.addEventListener('dblclick',()=>{clearInterval(run);run=null;left=total;draw();h.textContent='לחצו להפעלה';});
+}
+
+/* golden dust */
+const dc=document.getElementById('dust'),dx=dc.getContext('2d');
+const P=Array.from({length:90},()=>({x:Math.random()*1920,y:Math.random()*1080,r:Math.random()*2.2+.4,v:Math.random()*.35+.08,o:Math.random()*Math.PI*2,h:Math.random()<.75}));
+function dust(t){dx.clearRect(0,0,1920,1080);for(const p of P){p.y-=p.v;p.x+=Math.sin(t/3000+p.o)*.25;if(p.y<-10){p.y=1090;p.x=Math.random()*1920;}
+  const a=.25+.35*Math.sin(t/900+p.o);dx.beginPath();dx.arc(p.x,p.y,p.r,0,7);dx.fillStyle=p.h?`rgba(247,213,142,${a})`:`rgba(169,211,204,${a})`;dx.shadowBlur=8;dx.shadowColor='rgba(247,213,142,.8)';dx.fill();}
+  net(t);requestAnimationFrame(dust);}
+/* peer network */
+const nc=document.getElementById('net'),ncx=nc.getContext('2d');let netT0=0;
+const NN=[];for(let k=0;k<10;k++){const a=k/10*Math.PI*2-Math.PI/2+(k%2?.12:-.08);const r=k%3===0?300:k%3===1?250:200;NN.push({x:430+Math.cos(a)*r,y:380+Math.sin(a)*r*.92,o:k*.7});}
+const NE=[];for(let i=0;i<10;i++){NE.push([i,(i+1)%10]);if(i%2===0)NE.push([i,(i+3)%10]);if(i%3===0)NE.push([i,(i+5)%10]);}
+function net(t){const s=nc.closest('.slide');if(!s.classList.contains('active'))return;ncx.clearRect(0,0,860,760);
+  const el=(t-netT0)/1000;
+  NE.forEach(([a,b],e)=>{const st=1+e*.16,p=Math.max(0,Math.min(1,(el-st)/.7));if(!p)return;const A=NN[a],B=NN[b];
+    ncx.beginPath();ncx.moveTo(A.x,A.y);ncx.lineTo(A.x+(B.x-A.x)*p,A.y+(B.y-A.y)*p);ncx.strokeStyle=`rgba(169,211,204,${.18+.22*p})`;ncx.lineWidth=2;ncx.shadowBlur=0;ncx.stroke();
+    if(p===1){const q=((t/2600)+e*.37)%1;ncx.beginPath();ncx.arc(A.x+(B.x-A.x)*q,A.y+(B.y-A.y)*q,3.5,0,7);ncx.fillStyle='rgba(255,241,207,.9)';ncx.shadowBlur=14;ncx.shadowColor='#F7D58E';ncx.fill();}});
+  NN.forEach((n,k)=>{const p=Math.max(0,Math.min(1,(el-.3-k*.08)/.5));if(!p)return;const r=(13+3*Math.sin(t/700+n.o))*p;
+    ncx.beginPath();ncx.arc(n.x,n.y,r,0,7);ncx.fillStyle='rgba(247,213,142,.95)';ncx.shadowBlur=30;ncx.shadowColor='#E3A93C';ncx.fill();});
+  ncx.shadowBlur=0;}
+requestAnimationFrame(dust);
+
+/* presenter window */
+let pw=null;
+function openPresenter(){
+  pw=window.open('','tzohar_presenter','width=1200,height=800');
+  if(!pw){alert('הדפדפן חסם חלון קופץ. אפשרו חלונות קופצים לקובץ הזה.');return;}
+  pw.document.open();pw.document.write(`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>חלון מרצה</title><style>
+  body{margin:0;background:#06142A;color:#FBF6EC;font:22px/1.6 Heebo,Arial,sans-serif;display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 30px;background:#0B2545;border-bottom:2px solid #E3A93C}
+  #clock{font-size:44px;font-weight:900;color:#F7D58E;direction:ltr}#pos{font-size:28px;font-weight:700}
+  main{padding:26px 34px;overflow:auto}#notes{font-size:30px;line-height:1.6}#notes b{color:#E3A93C}
+  footer{display:flex;gap:14px;padding:16px 30px;background:#0B2545;align-items:center}button{font:inherit;font-size:26px;padding:10px 26px;border-radius:12px;border:1px solid #E3A93C;background:#06142A;color:#F7D58E;cursor:pointer}
+  #nx{margin-right:auto;color:#A9D3CC}</style></head><body>
+  <header><div id="pos"></div><div id="clock">00:00</div><button id="rs">איפוס שעון</button></header><main><div id="notes"></div></main>
+  <footer><button id="b1">הקודם</button><button id="b2">הבא</button><div id="nx"></div></footer></body></html>`);pw.document.close();
+  const d=pw.document;let st=Date.now();
+  d.getElementById('b1').onclick=prev;d.getElementById('b2').onclick=next;d.getElementById('rs').onclick=()=>st=Date.now();
+  pw.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev();}});
+  setInterval(()=>{if(pw.closed)return;const s=Math.floor((Date.now()-st)/1000);d.getElementById('clock').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},1000);
+  syncPresenter();
+}
+function syncPresenter(){if(!pw||pw.closed)return;const d=pw.document;const s=slides[cur];const st=stepsOf(s);const sh=st.filter(x=>x.classList.contains('shown')).length;
+  d.getElementById('pos').textContent=`שקף ${cur+1} / ${slides.length} · ${s.dataset.title||''}${st.length?` · שלב ${sh}/${st.length}`:''}`;
+  d.getElementById('notes').innerHTML=notesHTML(cur);
+  const n=slides[cur+1];d.getElementById('nx').textContent=n?`הבא: ${n.dataset.title||''}`:'סוף המצגת';}
+
+/* start */
+const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
