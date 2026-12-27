@@ -145,6 +145,7 @@ body.mouse #help{opacity:1}
 .vid h2{font-size:70px;margin:10px 0 14px;direction:ltr;text-align:right}
 .vid .by{font-size:34px;color:rgba(251,246,236,.65);margin-bottom:46px;direction:ltr;text-align:right}
 .vid h2.he,.vid .by.he{direction:rtl}
+.clips{display:flex;gap:18px;margin-top:34px}.clips .chip{cursor:pointer;font-family:inherit;white-space:nowrap}.clips .chip.on,.clips .chip:hover{background:var(--gold-l);color:#0B2545}
 /* field cases */
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
 .case{padding:40px 38px;border-radius:34px;display:flex;flex-direction:column;gap:16px}
@@ -616,6 +617,20 @@ body.mouse #help{opacity:1}
   <aside class="notes"><b>מעגל הזהב (3 דק׳).</b> שלוש לחיצות מבפנים החוצה.<br>"מה שהרגשנו עכשיו במודעות יש לו שם: מעגל הזהב, של חוקר המנהיגות סיימון סינק. רוב הארגונים מתחילים מה'מה': 'דרושה קלינאית לגן תקשורת'. אנחנו רוצים להתחיל מה'למה'. הסלוגן שלנו הוא 'מקום שהוא בית'. זה הלמה. ההדרכה הצמודה והצוות הם האיך. והגנים הם המה."<br>שאלה לקהל: "מה ה'למה' של המקום שלכם, במשפט אחד?"</aside>
 </section>
 
+<section class="slide" data-title="סרטון רשות: למה בחרת בחינוך?">
+  <div class="vid">
+    <div>
+      <div class="kicker a fade">סרטון רשות · 2 דקות</div>
+      <h2 class="he a rise" style="--d:.2s">למה בחרת<br>בחינוך?</h2>
+      <div class="by he a rise" style="--d:.35s">שתי מועמדות, אותה מנהלת, אותה שאלה</div>
+      <div class="ask a mask" style="--d:.7s"><small>שאלת צפייה</small><p>באיזו תשובה שמעתם <span class="gold">את ה״למה״?</span></p></div>
+      <div class="clips a fade" style="--d:1.2s"><button type="button" class="chip" data-start="172" data-end="210">מועמדת 1</button><button type="button" class="chip" data-start="425" data-end="478">מועמדת 2</button></div>
+    </div>
+    <div class="player a blur" style="--d:.4s" data-yt="5znyPKo1cIY" data-thumb="hq1" data-start="172" data-end="210" data-cc="0"><div class="play"></div><div class="tag">YouTube · 11:02</div></div>
+  </div>
+  <aside class="notes"><b>סרטון רשות (4 דק׳).</b> לא נכלל בזמן המתוכנן. אם אין זמן, ללחוץ הלאה. אם עולות כתוביות אוטומטיות משובשות, לכבות בכפתור CC. לא מקרינים את כל הסרטון: שני הכפתורים מתחת לשאלה מנגנים רק את התשובות (חצי דקה וכמעט דקה).<br>"דיברנו על ה'למה' שלנו. עכשיו נקשיב ל'למה' של מועמדת. זאת הדגמה של מרכז הסימולציה באוניברסיטת בר אילן. שתי מועמדות יושבות מול אותה מנהלת ונשאלות אותה שאלה: למה בחרת בחינוך?"<br><b>שאלה אחרי הצפייה:</b> "באיזו תשובה שמעתם את ה'למה'?"<br>הראשונה אומרת שהיא אוהבת ילדים ושהתחום יעזור לה לשלב אימהות ועבודה. השנייה נזכרת במורים שהיו משמעותיים בשבילה, ורוצה להשפיע כך על תלמידים.<br>"חשוב לומר: גם התשובה הראשונה כנה ולגיטימית. היא רק הזמנה לשאלה נוספת, למשל 'ספרי לי על רגע עם ילד שנשאר איתך'. לפעמים ה'למה' נמצא שם, וצריך לעזור לו לצאת."</aside>
+</section>
+
 <!-- ============ 21 VALUE TRANSLATION ============ -->
 <section class="slide" data-title="מיתרון לצורך" style="justify-content:flex-start;padding-top:110px">
   <div class="kicker a fade">כלי 3 · תרגום יתרון לצורך</div>
@@ -909,17 +924,21 @@ document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.c
 /* video players */
 document.querySelectorAll('.player').forEach(p=>{
   const id=p.dataset.yt;
-  p.style.backgroundImage=`url(https://img.youtube.com/vi/${id}/hqdefault.jpg)`;
-  const hi=new Image();hi.onload=()=>{if(hi.naturalWidth>200)p.style.backgroundImage=`url(${hi.src})`;};hi.src=`https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
-  p.addEventListener('click',()=>{
-    if(p.querySelector('iframe'))return;
-    const url=`https://www.youtube.com/watch?v=${id}`;
+  p.style.backgroundImage=`url(https://img.youtube.com/vi/${id}/${p.dataset.thumb||'hqdefault'}.jpg)`;
+  if(!p.dataset.thumb){const hi=new Image();hi.onload=()=>{if(hi.naturalWidth>200)p.style.backgroundImage=`url(${hi.src})`;};hi.src=`https://img.youtube.com/vi/${id}/maxresdefault.jpg`;}
+  const play=(s,e)=>{
+    const old=p.querySelector('iframe');if(old)old.remove();
+    const url=`https://www.youtube.com/watch?v=${id}${s?`&t=${s}s`:''}`;
     if(!/^https?:/.test(location.protocol)){window.open(url,'_blank');return;}
     const f=document.createElement('iframe');
-    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&cc_load_policy=1&cc_lang_pref=iw&hl=iw`;
+    f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&hl=iw`+(p.dataset.cc==='0'?'':'&cc_load_policy=1&cc_lang_pref=iw')+(s?`&start=${s}`:'')+(e?`&end=${e}`:'');
     f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
     p.appendChild(f);
-  });
+  };
+  const chips=[...p.closest('.slide').querySelectorAll('.clips .chip')];
+  const mark=c=>chips.forEach(x=>x.classList.toggle('on',x===c));
+  chips.forEach(c=>c.addEventListener('click',()=>{mark(c);play(c.dataset.start,c.dataset.end);c.blur();}));
+  p.addEventListener('click',()=>{if(p.querySelector('iframe'))return;mark(chips[0]);play(p.dataset.start,p.dataset.end);});
 });
 function stopVideos(s){s.querySelectorAll('.player iframe').forEach(f=>f.remove());}
 
